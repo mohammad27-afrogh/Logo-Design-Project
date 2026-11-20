@@ -7,7 +7,7 @@ class AboutUsForms(forms.ModelForm):
         model = AboutUs
         fields = [
             'title',
-            'discription',
+            'description',
         ]
 
 
@@ -16,5 +16,5 @@ class PrivacyForms(forms.ModelForm):
         model = Privacy
         fields = [
             'title',
-            'discription',
+            'description',
         ]

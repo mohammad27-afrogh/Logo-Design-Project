@@ -4,7 +4,7 @@ from modeltranslation.admin import TranslationAdmin
 from .models import AboutUs, Privacy
 
 @admin.register(AboutUs)
-class AboutUsAdmin(admin.ModelAdmin):
+class AboutUsAdmin(TranslationAdmin):
     list_display = [
         'title',
         'slug',
