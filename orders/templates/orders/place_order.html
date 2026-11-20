@@ -15,33 +15,38 @@
                 <!-- کارد اصلی با استایل مدرن و تاریک -->
                 <div class="card order-card shadow-lg border-0 rounded-4 p-4 p-md-5">
                     
-                    <!-- هدر بخش سفارش (کاملاً انگلیسی) -->
-                    <div class="text-center mb-4">
-                        <h2 class="fw-bold text-white mb-2">Build My Brand Identity</h2>
-                        <p class="text-muted">Please fill out the details below to start designing your professional brand logo.</p>
-                        <div class="mx-auto mt-2" style="width: 60px; height: 3px; background: #00d26a;"></div>
-                    </div>
-
-                    <!-- فرم سفارش -->
-                    <form action="" method="post" enctype="multipart/form-data" class="order-form needs-validation" novalidate>
-                        {% csrf_token %}
+                    <!-- کادر اصلی با پس‌زمینه مشکی و حاشیه سبز -->
+                    <div class="account-box shadow-sm rounded" style="border: 2px solid #28a745; padding: 60px 80px;">
+                            
                         
-                        <div class="crispy-custom-form text-start">
-                            {{ form|crispy }}
+                        <!-- هدر بخش سفارش (کاملاً انگلیسی) -->
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold text-white mb-2">Build My Brand Identity</h2>
+                            <p class="text-muted">Please fill out the details below to start designing your professional brand logo.</p>
+                            <div class="mx-auto mt-2" style="width: 60px; height: 3px; background: #00d26a;"></div>
                         </div>
 
-                        <!-- دکمه ارسال با استایل سفارشی و ساختار مشابه btn-st شما -->
-                        <div class="blog-post text-center" style="margin-top: 50px !important;">
-                            <div class="content">
-                                <div class="detalis">
-                                    <button type="submit" class="btn-st border-0 w-100 py-3 cursor-pointer">
-                                        Build My Brand Identity
-                                    </button>
+                        <!-- فرم سفارش -->
+                        <form action="" method="post" enctype="multipart/form-data" class="order-form needs-validation" novalidate>
+                            {% csrf_token %}
+                            
+                            <div class="crispy-custom-form text-start">
+                                {{ form|crispy }}
+                            </div>
+
+                            <!-- دکمه ارسال با استایل سفارشی و ساختار مشابه btn-st شما -->
+                            <div class="blog-post text-center" style="margin-top: 50px !important;">
+                                <div class="content">
+                                    <div class="detalis">
+                                        <button type="submit" class="btn-st border-0 w-100 py-3 cursor-pointer">
+                                            Build My Brand Identity
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </form>
+                        </form>
 
+                    </div>
                 </div>
             </div>
         </div>

@@ -1,4 +1,5 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 
 from .models import AboutUs, Privacy
 
@@ -13,7 +14,7 @@ class AboutUsAdmin(admin.ModelAdmin):
     }
 
 @admin.register(Privacy)
-class PrivacyAdmin(admin.ModelAdmin):
+class PrivacyAdmin(TranslationAdmin):
     list_display = [
         'title',
         'slug',
