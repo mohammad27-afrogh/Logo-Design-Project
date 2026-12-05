@@ -26,3 +26,12 @@ class Privacy(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class SocialLink(models.Model):
+    platform_name = models.CharField(max_length=50)        
+    url = models.URLField()
+    icon_class = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.platform_name

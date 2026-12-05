@@ -2,7 +2,11 @@
 {% load static %}
 
 {% block page_title %}
-    privacy vero design
+    {% if privacy.title %}
+        {{ privacy.title }}
+    {% else %}
+        privacy Vero Design
+    {% endif %}
 {% endblock page_title %}
 
 {% block content %}
@@ -20,12 +24,14 @@
                         
                         <!-- هدر بخش سفارش (کاملاً انگلیسی) -->
                         <div class="text-center mb-4">
-                            <h2 class="fw-bold text-white mb-2">Vero Design Terms, Regulations, and Privacy Policies</h2>
+                            <h2 class="fw-bold text-white mb-2">Vero Design Terms, Regulations, and privacy Policies</h2>
                             <div class="mx-auto mt-2" style="width: 60px; height: 3px; background: #00d26a;"></div>
                         </div>
-                        {% for item in privacy %}
-                            {{ item.description|safe }}
-                        {% endfor %}
+                        {% if privacy.description %}
+                            {{ privacy.description|safe }}
+                        {% else %}
+                            no description
+                        {% endif %}
                     </div>
                 </div>
             </div>

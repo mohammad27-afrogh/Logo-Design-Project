@@ -68,11 +68,13 @@
 				<!-- Social -->
 				<div class="social">
 					<ul>
-						<li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-						<li><a href="#"><i class="fab fa-telegram"></i></a></li>
-						<li><a href="#"><i class="fab fa-linkedin"></i></a></li>
-						<li><a href="#"><i class="fab fa-instagram"></i></a></li>
-						<li><a href="#"><i class="fab fa-youtube"></i></a></li>
+						{% for link in social_links %}
+							<li>
+								<a href="{{ link.url }}">
+									<i class="{{ link.icon_class }}"></i>
+								</a>
+							</li>
+						{% endfor %}
 					</ul>
 				</div>
 				

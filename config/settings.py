@@ -78,6 +78,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     "allauth.account.middleware.AccountMiddleware",
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -146,7 +147,7 @@ LANGUAGES = (
     ('en', 'English'),
 )
 
-LANGUAGE_CODE = 'fa'
+LANGUAGE_CODE = 'en'
 
 MODELTRANSLATION_DEFAULT_LANGUAGE = 'en'
 

@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import AboutUs, Privacy
+from .models import AboutUs, Privacy, SocialLink
 
 class AboutUsForms(forms.ModelForm):
     class Meta:
@@ -17,4 +17,14 @@ class PrivacyForms(forms.ModelForm):
         fields = [
             'title',
             'description',
+        ]
+
+
+class SocialLinkForms(forms.ModelForm):
+    class Meta:
+        model = SocialLink
+        fields = [
+            'platform_name',
+            'url',
+            'icon_class',
         ]

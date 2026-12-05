@@ -1,13 +1,10 @@
-from modeltranslation.translator import translator, TranslationOptions
+from modeltranslation.translator import register, TranslationOptions
 from .models import AboutUs, Privacy
 
+@register(Privacy)
 class PrivacyTranslationOptions(TranslationOptions):
     fields = ('title', 'description')
 
-translator.register(Privacy, TranslationOptions=PrivacyTranslationOptions)
-
-
+@register(AboutUs)
 class AboutUsTranslationOptions(TranslationOptions):
     fields = ('title', 'description')
-
-translator.register(AboutUs, TranslationOptions=AboutUsTranslationOptions)
