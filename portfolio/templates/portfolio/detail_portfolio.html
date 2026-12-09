@@ -1,8 +1,206 @@
-title : {{ portfolio.title }} <br>
-{% for img_obj in portfolio.images.all %}
-    <img src="{{ img_obj.image.url }}" width="250" />
-{% endfor %} <br>
-created_at : {{ portfolio.created_at }} <br>
-style : {{ portfolio.style }} <br>
-personality : {{ portfolio.personality }} <br>
-description : {{ portfolio.description }} <br>
+{% extends '_base.html' %}
+{% load static %}
+
+{% block page_title %}
+{{ portfolio.title }}
+{% endblock page_title %}
+
+{% block content %}
+
+	{% include 'partials/preloader.html' %}
+	{% include 'partials/navbar.html' %}
+
+	<!-- استایل‌های اختصاصی برای اسلایدر و متون -->
+	<style>
+		.custom-slider-container {
+		position: relative;
+		max-width: 800px;
+		margin: 40px auto;
+		border-radius: 12px;
+		overflow: hidden;
+		background: rgba(0, 0, 0, 0.3);
+		box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+		}
+
+		.custom-slider-track {
+		display: flex;
+		flex-wrap: nowrap;
+		/* نکته کلیدی: جهت داخلی اسلایدر را LTR نگه می‌داریم تا محاسبات ریاضی کار کند */
+		direction: ltr !important; 
+		transition: transform 0.4s ease-in-out;
+		width: 100%;
+		}
+
+		.custom-slide {
+		flex: 0 0 100%; /* اسلایدها دقیقاً ۱۰۰٪ عرض کانتینر باشند */
+		min-width: 100%;
+		box-sizing: border-box;
+		}
+
+		.custom-slide img {
+		width: 100%;
+		height: auto;
+		max-height: 450px;
+		object-fit: cover;
+		display: block;
+		}
+
+		/* فلش‌های اسلایدر */
+		.slider-btn {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			background: rgba(0, 0, 0, 0.6);
+			color: #fff;
+			border: none;
+			width: 45px;
+			height: 45px;
+			border-radius: 50%;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.2rem;
+			transition: background 0.3s;
+			z-index: 10;
+		}
+
+		.slider-btn:hover {
+			background: #2ecc71;
+		}
+
+		.slider-prev {
+			right: 15px;
+		}
+
+		.slider-next {
+			left: 15px;
+		}
+
+		/* استایل متون و آیکون‌ها */
+		.blog-page .meta-container {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			text-align: right;
+			gap: 15px;
+			padding: 25px;
+			background: rgba(0, 0, 0, 0.2);
+			border-radius: 15px;
+			margin-top: 30px;
+		}
+
+		.blog-page .meta-item {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			font-size: 1rem;
+			color: rgba(255, 255, 255, 0.9);
+		}
+
+		.blog-page .meta-item i {
+			color: #2ecc71 !important;
+			font-size: 1.2rem;
+			min-width: 24px;
+			text-align: center;
+		}
+	</style>
+
+	<!-- Blog Page -->
+	<div class="blog-page" data-simplebar style="padding-top: 40px;">
+		<div class="container">
+
+			<!-- بخش اسلایدر نهایی و هماهنگ با سایت LTR -->
+			<div class="custom-slider-container" style="overflow: hidden; position: relative;">
+				<div class="custom-slider-track" id="sliderTrack" data-index="0" style="display: flex; transition: transform 0.4s ease-in-out; transform: translateX(0%);">
+					{% for img_obj in portfolio.images.all %}
+						<div class="custom-slide" style="min-width: 100%;">
+							<img src="{{ img_obj.image.url }}" alt="{{ portfolio.title }}" style="width: 100%; display: block;">
+						</div>
+					{% empty %}
+						<div class="custom-slide text-center text-white p-5">No Images</div>
+					{% endfor %}
+				</div>
+
+				<!-- حالا دکمه‌ها را اینگونه ساده کن -->
+				{% if portfolio.images.all|length > 1 %}
+					<button class="slider-btn slider-prev" onclick="moveSlide(-1)">
+						<i class="fas fa-chevron-right"></i>
+					</button>
+
+					<button class="slider-btn slider-next" onclick="moveSlide(1)">
+						<i class="fas fa-chevron-left"></i>
+					</button>
+				{% endif %}
+			</div>
+
+			<!-- بخش متون و مشخصات پروژه -->
+			<div class="row justify-content-center">
+				<div class="col-md-8">
+					<div class="blog-heading pb-100">
+						<div class="detalis">
+							<div class="meta-container">
+
+								<div class="meta-item">
+									<i class="fas fa-file-image"></i>
+									<span><strong>Title:</strong> {{ portfolio.title }}</span>
+								</div>
+
+								<div class="meta-item">
+									<i class="fas fa-paint-brush"></i>
+									<span><strong>Style:</strong> {{ portfolio.get_style_display }}</span>
+								</div>
+
+								<div class="meta-item">
+									<i class="fas fa-gem"></i>
+									<span><strong>Personalit:</strong> {{ portfolio.get_personality_display }}</span>
+								</div>
+
+								<div class="meta-item" style="align-items: flex-start;">
+									<i class="fas fa-align-left" style="margin-top: 3px;"></i>
+									<span><strong>Description:</strong> {{ portfolio.description|safe }}</span>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<script>
+		function moveSlide(direction) {
+			const track = document.getElementById('sliderTrack');
+			if (!track) return;
+			
+			const slides = track.children;
+			const totalSlides = slides.length;
+			let currentIndex = parseInt(track.getAttribute('data-index') || 0);
+
+			// محاسبه ایندکس جدید
+			currentIndex += direction;
+			if (currentIndex >= totalSlides) currentIndex = 0;
+			else if (currentIndex < 0) currentIndex = totalSlides - 1;
+
+			// آپدیت ایندکس در HTML
+			track.setAttribute('data-index', currentIndex);
+
+			// حرکت دادن اسلایدر
+			// چون در CSS مقدار direction را ltr گذاشتیم، 
+			// همیشه برای حرکت به اسلاید بعدی باید مقدار منفی باشد
+			track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+		}
+
+		// مقداردهی اولیه برای جلوگیری از خطا
+		document.addEventListener('DOMContentLoaded', function() {
+			const track = document.getElementById('sliderTrack');
+			if(track) {
+				track.setAttribute('data-index', '0');
+				track.style.transform = 'translateX(0%)';
+			}
+		});
+	</script>
+
+{% endblock content %}
