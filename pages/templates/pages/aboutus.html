@@ -1,0 +1,145 @@
+{% extends '_base.html' %}
+{% load static %}
+
+{% block page_title %}
+    AboutUs
+{% endblock page_title %}
+
+{% block content %}
+    <style>
+        /* تنظیمات کامل برای نمایش صحیح و اسکرول روان در صفحه مجزا */
+        html, body {
+            overflow-y: auto !important; /* فعال‌سازی اسکرول کل صفحه */
+            height: auto !important;
+        }
+
+        .page.pt-about {
+            position: relative !important; 
+            width: 100% !important;
+            height: auto !important; /* ارتفاع متناسب با محتوا تا اجازه اسکرول بدهد */
+            min-height: 100vh;
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: none !important;
+            background-color: #0e0f10;
+            z-index: 10;
+            overflow-y: auto !important; /* فعال کردن اسکرول داخلی برای این بخش */
+        }
+    </style>
+
+	{% include 'partials/preloader.html' %}
+
+    {% include 'partials/navbar.html' %}
+
+    <!-- About Section -->
+    <div id="about" class="page pt-about" data-simplebar>
+        <section class="container">
+
+            <!-- Section Title -->
+            <div class="header-page mt-70 mob-mt">
+                <h2>About Us</h2>
+                <span></span>
+            </div>
+
+            <!-- Personal Info Start -->
+            <div class="row mt-100">
+
+                <!-- Information Block -->
+                <div class="col-lg-12 col-sm-12">
+                    <div class="info box-1">
+                        <div class="row">
+                            {% if about_info %}
+                                <div class="col-lg-3 col-sm-4">
+                                    <div class="photo">
+                                        {% if about_info.hero_image %}
+                                            <img alt="About Image" src="{{ about_info.hero_image.url }}">
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-lg-9 col-sm-8">
+                                    <h4>{{ about_info.title }}</h4>
+                                    <div class="loc">
+                                        <i class="fas fa-map-marked-alt"></i>{{ about_info.slogan }}
+                                    </div>
+                                    <p>{{ about_info.description|safe }}</p>
+                                </div>
+                            {% endif %}
+
+                            <!-- Icon Info -->
+                             {% for icon in icon_infos %}
+                                <div class="col-lg-3 col-sm-4">
+                                    <div class="info-icon">
+                                        <i class="fas fa-award"></i>
+                                        <div class="{{ icon.icon_class }}">
+                                            <h6>{{ icon.title }}</h6>
+                                            {% if icon.subtitle %}
+                                                <p>{{ icon.subtitle|safe }}</p>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                            <!-- این بخش را جایگزین کد قبلی کن -->
+                            <div class="col-lg-12 col-sm-12 mt-50">
+                                <div class="d-flex justify-content-center">
+                                    <a href="{% url 'order:order_create' %}" class="btn-st">
+                                        Build My Brand Identity
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Row Start -->
+            <div class="row mt-100">
+
+                <!-- Header Block -->
+                <div class="col-md-12">
+                    <div class="header-box mb-50">
+                        <h3>Services</h3>
+                    </div>
+                </div>
+
+                <!-- Service Item -->
+                 {% for service in services %}
+                    <div class="col-lg-6 col-sm-6">
+                        <div class="service box-1 mb-40">
+                            <i class="{{ service.icon_class }}"></i>
+                            <h4>{{ service.title }}</h4>
+                            <p>{{ service.description|safe }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Service Row Start -->
+            <div class="row mt-100">
+
+                <!-- Header Block -->
+                <div class="col-md-12">
+                    <div class="header-box mb-50">
+                        <h3>social links</h3>
+                    </div>
+                </div>
+
+                <!-- Social -->
+                <div class="social">
+                    <ul>
+                        {% for link in social_links %}
+                            <li>
+                                <a href="{{ link.url }}">
+                                    <i class="{{ link.icon_class }}"></i>
+                                </a>
+                                <h4>{{ link.platform_name }}</h4>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+{% endblock content %}

@@ -28,7 +28,7 @@ class AboutUs(models.Model):
         max_length=255, 
         blank=True, 
         null=True, 
-        verbose_name="Slogan/Short Text"
+        verbose_name="Location (e.g. Tehran, Iran)"
     )
 
     # برای اینکه بتوانیم صفحه را مدیریت کنیم (مثلاً اگر دو نسخه داشتیم)
@@ -106,7 +106,6 @@ class Service(models.Model):
         help_text="Select from the list or type a custom FontAwesome class.",
         verbose_name="Icon Class"
     )
-    image = models.ImageField(upload_to='services/', blank=True, null=True, verbose_name="Service Image (Optional)")
     order = models.PositiveIntegerField(default=0, verbose_name="Display Order")
 
     class Meta:

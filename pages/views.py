@@ -14,12 +14,12 @@ class HomePageView(TemplateView):
         return context
 
 
-def about_view(request):
+def about_us_view_page(request):
     # گرفتن اطلاعات از دیتابیس
     about_info = AboutUs.objects.filter(is_active=True).first() # اطلاعات اصلی صفحه درباره من
-    icon_infos = AboutIconInfo.objects.all()                     # آیکون‌های آماری (مثل 8 سال تجربه)
-    services = Service.objects.all()                             # لیست خدمات
-    social_links = SocialLink.objects.all()                      # لینک‌های شبکه‌های اجتماعی
+    icon_infos = AboutIconInfo.objects.all().order_by('order')  # آیکون‌های آماری (مثل 8 سال تجربه)
+    services = Service.objects.all().order_by('order')          # لیست خدمات
+    social_links = SocialLink.objects.all()                     # لینک‌های شبکه‌های اجتماعی
 
     context = {
         'about_info': about_info,
