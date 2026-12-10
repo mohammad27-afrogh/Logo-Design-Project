@@ -7,77 +7,92 @@
 
 {% block content %}
 
+    <style>
+        /* بازنشانی وضعیت پنهان بودن برای صفحه پورتفولیو */
+        html, body {
+            overflow-y: auto !important;
+        }
+
+        .page.pt-portfolio {
+            position: relative !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 100vh;
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: none !important;
+            background-color: #0e0f10; /* رنگ پس‌زمینه قالب */
+            z-index: 10;
+            overflow-y: auto !important;
+        }
+    </style>
+
 	{% include 'partials/preloader.html' %}
 
     {% include 'partials/navbar.html' %}
 
-	<!--Blog Page-->
-	<div class="blog-list" data-simplebar>
-		<div class="blog-head">
-			<h2>Portfolio</h2>
-			<ul class="blog-breadcrumb">
-				<li><a href="{% url 'page:home' %}">Home</a></li>
-				<li>Portfolio</li>
-			</ul>
-		</div>
-		<div class="row blog-list-container">
-			<div class="col-md-10 offset-md-1">
-				<div class="row">
-					<div class="col-md-4">
-                        {% for portfo in portfolios %}
-                            <!--Blog Post-->
-                            <div class="blog-post">
-                                <div class="content">
-                                    <div class="thumbnail">
-                                        <a href="{% url 'portfolio:portfolio_detail_view' portfo.slug %}">
-                                            {% if portfo.images.all %}
-                                                <img src="{{ portfo.images.all.0.image.url }}" alt="{{ portfo.name }}">
-                                            {% else %}
-                                                <img src="#" alt="No image provided">
-                                            {% endif %}
-                                        </a>
-                                    </div>
-                                    <div class="detalis">
-                                        <ul class="meta">
-                                            <li title="style" class="meta">
-                                                <i class="fas fa-paint-brush"></i>
-                                                <span>{{ portfo.get_style_display }}</span>
-                                            </li>
-                                            <li title="personality" class="meta">
-                                                <i class="fas fa-gem"></i>
-                                                <span>{{ portfo.get_personality_display }}</span>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
+    <!-- Portfolio Section -->
+    <div id="portfolio" class="page pt-portfolio" data-simplebar>
+        <section class="container">
+
+            <!-- Section Title -->
+            <div class="header-page mt-70 mob-mt">
+                <h2>Portfolio</h2>
+                <span></span>
+            </div>
+
+            <!-- Portfolio Filter Row Start -->
+            <div class="row mt-100">
+                <div class="col-lg-12 col-sm-12 portfolio-filter">
+                    <ul class="list-inline">
+                        
+                        {% for choice_value, choice_label in style_choices %}
+                            {# اگر اولین بار در حلقه بود، کلاس active را اضافه کن #}
+                            <li {% if forloop.first %}class="active"{% endif %} data-filter=".{{ choice_value }}">
+                                {{ choice_label }}
+                            </li>
                         {% endfor %}
-					</div>
-				</div>
-                <div class="row justify-content-center align-items: center mb-100">
-                    <!-- Pagination Blog -->
-                    <ul class="pagination">
-                        {% if portfo_obj.has_previous %}
-                            <li class="page-item">
-                                <a class="page-link" href="?page={{ portfo_obj.previous_page_number }}" aria-label="Previous">
-                                    <span aria-hidden="true">Previous</span>
-                                </a>
-                            </li>
-                        {% endif %}
-                            <li class="page-item">
-                                <a class="page-link active">{{ portfo_obj.number }}</a>
-                            </li>
-                        {% if portfo_obj.has_next %}
-                            <li class="page-item">
-                                <a class="page-link" href="?page={{ portfo_obj.next_page_number }}" aria-label="Next">
-                                    <span aria-hidden="true">Next</span>
-                                </a>
-                            </li>
-                        {% endif %}
+                        
                     </ul>
                 </div>
-			</div>
-		</div>
-	</div>
+            </div>
+
+            <!-- Portfolio Item Row Start -->
+            <div class="row portfolio-items mt-100 mb-100">
+
+                {% for item in portfolios %}
+                    <!-- کلاس style از مدل مستقیماً به اینجا می‌آید تا فیلتر کار کند -->
+                    <div class="item col-lg-4 col-sm-6 {{ item.style }}">
+                        <figure>
+                            {% with first_image=item.images.first %}
+                                {% if first_image and first_image.image %}
+                                    <img alt="{{ item.title }}" src="{{ first_image.image.url }}">
+                                {% else %}
+                                    <img alt="{{ item.title }}" src="{% static 'img/no-image.jpg' %}">
+                                {% endif %}
+                            {% endwith %}
+                            
+                            <figcaption>
+                                <h3>{{ item.title }}</h3>
+                                <!-- نمایش استایل یا شخصیت به عنوان دسته‌بندی -->
+                                <p>{{ item.get_style_display }}</p> 
+                                <i class="fas fa-image"></i>
+                                
+                                <!-- لینک به صفحه جزئیات که در مدل تعریف کردی -->
+                                <a class="custom-detail-link" href="{% url 'portfolio:portfolio_detail_view' item.slug %}"></a>
+                            </figcaption>
+                        </figure>
+                    </div>
+                {% empty %}
+                    <div class="col-12 text-center">
+                        <p>هیچ نمونه کاری یافت نشد.</p>
+                    </div>
+                {% endfor %}
+
+            </div>
+            <!-- Portfolio Item Row End -->
+
+        </section>
+    </div>
 
 {% endblock content %}

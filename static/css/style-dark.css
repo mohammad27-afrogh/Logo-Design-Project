@@ -1720,9 +1720,10 @@ blockquote:before,
 	position: relative;
 	display: inline-block;
 	cursor: pointer;
-	font-size: 14px;
+	font-size: 13px;
 	font-weight: 700;
-	padding: 10px 25px;
+	padding: 15px 15px;
+	margin: 0 3px;
 	-webkit-transition: all .3s;
 			transition: all .3s;
 }

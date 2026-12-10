@@ -22,6 +22,7 @@ def portfolio_page_view(request):
         'portfo_obj': portfo_obj,
         'paginator': paginator,
         'is_paginated': portfo_obj.has_other_pages(),
+        'style_choices': PortfolioItem.STYLE_CHOICES,
     }
 
     return render(request, 'portfolio/list_portfolio.html', context)
