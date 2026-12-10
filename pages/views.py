@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.views.generic import TemplateView
 
-from .models import AboutUs, Privacy, SocialLink
+from .models import AboutUs, AboutIconInfo, Service, SocialLink, Privacy
 
 class HomePageView(TemplateView):
     template_name = 'home.html'
@@ -14,10 +14,21 @@ class HomePageView(TemplateView):
         return context
 
 
-def about_us_view_page(request):
-    about_us = AboutUs.objects.first()
+def about_view(request):
+    # گرفتن اطلاعات از دیتابیس
+    about_info = AboutUs.objects.filter(is_active=True).first() # اطلاعات اصلی صفحه درباره من
+    icon_infos = AboutIconInfo.objects.all()                     # آیکون‌های آماری (مثل 8 سال تجربه)
+    services = Service.objects.all()                             # لیست خدمات
+    social_links = SocialLink.objects.all()                      # لینک‌های شبکه‌های اجتماعی
 
-    return render(request, 'pages/aboutus.html', context={'about_us': about_us})
+    context = {
+        'about_info': about_info,
+        'icon_infos': icon_infos,
+        'services': services,
+        'social_links': social_links,
+    }
+    
+    return render(request, 'pages/aboutus.html', context)
 
 
 def privacy_page_view(request):
