@@ -1,7 +1,171 @@
-{% for order in my_orders %}
+{% extends '_base.html' %}
+{% load static %}
 
-    <a href="{% url 'order:my_order_details_by_name' order.name %}">name : {{ order.name }}</a> <br>
-    status : {{ order.status }} <br>
-    created_at : {{ order.created_at }} <br>
+{% block page_title %}
+    My Orders
+{% endblock page_title %}
 
-{% endfor %}
+{% block content %}
+
+    <style>
+        /* بازنشانی وضعیت پنهان بودن برای صفحه سفارش‌ها */
+        html, body {
+            overflow-y: auto !important;
+        }
+
+        .page.pt-portfolio {
+            position: relative !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 100vh;
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: none !important;
+            background-color: #0e0f10;
+            z-index: 10;
+            overflow-y: auto !important;
+        }
+
+        /* استایل سفارشی برای نمایش وضعیت سفارش روی کارت */
+        .order-status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 4px;
+            margin-top: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        /* استایل پایه برای برچسب وضعیت - با رنگ‌های بسیار پررنگ و مشخص */
+        .order-status-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            font-size: 13px;
+            font-weight: 800; /* ضخیم‌تر کردن فونت */
+            border-radius: 10px;
+            margin-top: 8px;
+            text-transform: uppercase; /* بزرگ نوشتن حروف برای خوانایی بیشتر */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* ایجاد سایه برای جدا شدن از لایه سبز */
+            letter-spacing: 0.5px;
+        }
+
+        /* ۱. در انتظار بررسی (زرد پررنگ) */
+        .status-pending {
+            color: #000 !important; /* متن سیاه برای کنتراست حداکثری با زرد */
+            background-color: #ffc107 !important; 
+            border: 2px solid #e0a800 !important;
+        }
+
+        /* ۲. تایید شده (آبی پررنگ) */
+        .status-confirmed {
+            color: #ffffff !important;
+            background-color: #007bff !important;
+            border: 2px solid #0056b3 !important;
+        }
+
+        /* ۳. در حال طراحی (بنفش/آبی تیره) */
+        .status-designing {
+            color: #ffffff !important;
+            background-color: #6f42c1 !important;
+            border: 2px solid #4b2386 !important;
+        }
+
+        /* ۴. نیاز به اصلاح (نارنجی تند) */
+        .status-revision {
+            color: #ffffff !important;
+            background-color: #fd7e14 !important;
+            border: 2px solid #d35400 !important;
+        }
+
+        /* ۵. تکمیل شده (سبز درخشان) */
+        .status-completed {
+            color: #ffffff !important;
+            background-color: #28a745 !important;
+            border: 2px solid #1e7e34 !important;
+        }
+
+        /* ۶. لغو شده (قرمز تند) */
+        .status-cancelled {
+            color: #ffffff !important;
+            background-color: #dc3545 !important;
+            border: 2px solid #bd2130 !important;
+        }
+
+        /* نکته مهم: جلوگیری از اثرگذاری پس‌زمینه سبز روی متن برچسب */
+        .order-status-badge * {
+            position: relative;
+            z-index: 100;
+        }
+
+    </style>
+
+	{% include 'partials/preloader.html' %}
+    {% include 'partials/navbar.html' %}
+
+    <!-- Orders Section -->
+    <div id="portfolio" class="page pt-portfolio" data-simplebar>
+        <section class="container">
+
+            <!-- Section Title -->
+            <div class="header-page mt-70 mob-mt">
+                <h2>My Orders</h2>
+                <span></span>
+            </div>
+
+            <!-- Orders Item Row Start -->
+            <div class="row portfolio-items mt-100 mb-100">
+
+                {% for order in my_orders %}
+                    <div class="item col-lg-4 col-sm-6">
+                        <figure>
+                            <!-- نمایش اولین تصویر رفرنسِ سفارش به عنوان پیش‌نمایش -->
+                            {% with first_ref=order.references.first %}
+                                {% if first_ref and first_ref.image %}
+                                    <img alt="{{ order.name }}" src="{{ first_ref.image.url }}">
+                                {% else %}
+                                    <img alt="{{ order.name }}" src="{% static 'img/no-image.jpg' %}">
+                                {% endif %}
+                            {% endwith %}
+                            
+                            <figcaption>
+                                <h3>{{ order.name }}</h3>
+                                <!-- بررسی وضعیت و اعمال کلاس رنگی دلخواه -->
+                                <p>
+                                    {% if order.status == 'pending' %}
+                                        <span class="order-status-badge status-pending">{{ order.get_status_display }}</span>
+                                    {% elif order.status == 'confirmed' %}
+                                        <span class="order-status-badge status-confirmed">{{ order.get_status_display }}</span>
+                                    {% elif order.status == 'designing' %}
+                                        <span class="order-status-badge status-designing">{{ order.get_status_display }}</span>
+                                    {% elif order.status == 'revision' %}
+                                        <span class="order-status-badge status-revision">{{ order.get_status_display }}</span>
+                                    {% elif order.status == 'completed' %}
+                                        <span class="order-status-badge status-completed">{{ order.get_status_display }}</span>
+                                    {% elif order.status == 'cancelled' %}
+                                        <span class="order-status-badge status-cancelled">{{ order.get_status_display }}</span>
+                                    {% else %}
+                                        <span class="order-status-badge">{{ order.get_status_display }}</span>
+                                    {% endif %}
+                                </p> 
+                                <i class="fas fa-file-alt"></i>
+                                
+                                <!-- لینک به صفحه جزئیات بر اساس نام سفارش (مطابق URL شما) -->
+                                <a class="custom-detail-link" href="{% url 'order:my_order_detail_view' order.slug %}"></a>
+                            </figcaption>
+                        </figure>
+                    </div>
+                {% empty %}
+                    <div class="col-12 text-center text-white">
+                        <p>You haven't placed any orders yet.</p>
+                    </div>
+                {% endfor %}
+
+            </div>
+            <!-- Orders Item Row End -->
+
+        </section>
+    </div>
+
+{% endblock content %}

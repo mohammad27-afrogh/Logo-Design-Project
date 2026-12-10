@@ -1,14 +1,317 @@
-name : {{ order.name }} <br>
-style : {{ order.style }} <br>
-personality : {{ order.personality }} <br>
-color_preferences : {{ order.color_preferences }} <br>
-usage : {{ order.usage }} <br>
-brief_text : {{ order.brief_text }} <br>
-budget : {{ order.budget }} <br>
-deadline : {{ order.deadline }} <br>
-references : {{ order.references }} <br>
-status : {{ order.status }} <br>
-admin_notes : {{ order.admin_notes }} <br>
-final_file : {{ order.final_file }} <br>
-created_at : {{ order.created_at }} <br>
-updated_at : {{ order.updated_at }} <br>
+{% extends '_base.html' %}
+{% load static %}
+{% load humanize %}
+
+
+{% block page_title %}
+    {{ order.name }}
+{% endblock page_title %}
+
+{% block content %}
+
+	{% include 'partials/preloader.html' %}
+	{% include 'partials/navbar.html' %}
+
+	<!-- استایل‌های اختصاصی برای اسلایدر و متون -->
+	<style>
+		.custom-slider-container {
+		position: relative;
+		max-width: 800px;
+		margin: 40px auto;
+		border-radius: 12px;
+		overflow: hidden;
+		background: rgba(0, 0, 0, 0.3);
+		box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+		}
+
+		.custom-slider-track {
+		display: flex;
+		flex-wrap: nowrap;
+		/* نکته کلیدی: جهت داخلی اسلایدر را LTR نگه می‌داریم تا محاسبات ریاضی کار کند */
+		direction: ltr !important; 
+		transition: transform 0.4s ease-in-out;
+		width: 100%;
+		}
+
+		.custom-slide {
+		flex: 0 0 100%; /* اسلایدها دقیقاً ۱۰۰٪ عرض کانتینر باشند */
+		min-width: 100%;
+		box-sizing: border-box;
+		}
+
+		.custom-slide img {
+		width: 100%;
+		height: auto;
+		max-height: 450px;
+		object-fit: cover;
+		display: block;
+		}
+
+		/* فلش‌های اسلایدر */
+		.slider-btn {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			background: rgba(0, 0, 0, 0.6);
+			color: #fff;
+			border: none;
+			width: 45px;
+			height: 45px;
+			border-radius: 50%;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.2rem;
+			transition: background 0.3s;
+			z-index: 10;
+		}
+
+		.slider-btn:hover {
+			background: #2ecc71;
+		}
+
+		.slider-prev {
+			right: 15px;
+		}
+
+		.slider-next {
+			left: 15px;
+		}
+
+		/* استایل متون و آیکون‌ها */
+		.blog-page .meta-container {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			text-align: right;
+			gap: 15px;
+			padding: 25px;
+			background: rgba(0, 0, 0, 0.2);
+			border-radius: 15px;
+			margin-top: 30px;
+		}
+
+		.blog-page .meta-item {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			font-size: 1rem;
+			color: rgba(255, 255, 255, 0.9);
+		}
+
+		.blog-page .meta-item i {
+			color: #2ecc71 !important;
+			font-size: 1.2rem;
+			min-width: 24px;
+			text-align: center;
+		}
+
+        /* استایل‌های اختصاصی صفحه جزئیات سفارش */
+        html, body {
+            overflow-y: auto !important;
+        }
+
+        .blog-page {
+            position: relative !important;
+            width: 100% !important;
+            min-height: 100vh;
+            background-color: #0e0f10;
+            z-index: 10;
+            overflow-y: auto !important;
+        }
+
+        /* کادر رنگی وضعیت سفارش (مشابه صفحه لیست سفارش‌ها) */
+        .order-status-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 25px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending { color: #000 !important; background-color: #ffc107 !important; border: 2px solid #e0a800 !important; }
+        .status-confirmed { color: #ffffff !important; background-color: #007bff !important; border: 2px solid #0056b3 !important; }
+        .status-designing { color: #ffffff !important; background-color: #6f42c1 !important; border: 2px solid #4b2386 !important; }
+        .status-revision { color: #ffffff !important; background-color: #fd7e14 !important; border: 2px solid #d35400 !important; }
+        .status-completed { color: #ffffff !important; background-color: #28a745 !important; border: 2px solid #1e7e34 !important; }
+        .status-cancelled { color: #ffffff !important; background-color: #dc3545 !important; border: 2px solid #bd2130 !important; }
+    </style>
+
+    <!-- Blog Page -->
+    <div class="blog-page" data-simplebar style="padding-top: 40px;">
+        <div class="container">
+
+            <!-- بخش اسلایدر تصاویر (اصلاح شده برای نمایش صحیح عکس‌های رفرنس) -->
+            <div class="custom-slider-container mb-5" style="overflow: hidden; position: relative; border-radius: 12px; background: #161719;">
+                <div class="custom-slider-track" id="sliderTrack" data-index="0" style="display: flex; transition: transform 0.4s ease-in-out; transform: translateX(0%);">
+                    {% for ref_img in order.references.all %}
+                        <div class="custom-slide" style="min-width: 100%; text-align: center;">
+                            <img src="{{ ref_img.image.url }}" alt="{{ order.name }}" style="max-height: 450px; object-fit: contain; width: 100%; display: inline-block;">
+                        </div>
+                    {% empty %}
+                        <div class="custom-slide text-center text-white p-5">
+                            <p>No Images Available</p>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                {% if order.references.all|length > 1 %}
+                    <button class="slider-btn slider-prev" onclick="moveSlide(-1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+
+                    <button class="slider-btn slider-next" onclick="moveSlide(1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                {% endif %}
+            </div>
+
+            <!-- بخش متون و مشخصات پروژه -->
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="blog-heading pb-100">
+                        <div class="detalis">
+                            <div class="meta-container">
+
+                                <!-- نام سفارش -->
+                                <div class="meta-item">
+                                    <i class="fas fa-signature" style="color: #007bff;"></i>
+                                    <span><strong>Name:</strong> {{ order.name }}</span>
+                                </div>
+
+                                <!-- وضعیت (با کادر رنگی مخصوص) -->
+                                <div class="meta-item align-items-center">
+                                    <i class="fas fa-info-circle" style="color: #ffc107;"></i>
+                                    <span><strong>Status:</strong> 
+                                        <span class="order-status-badge 
+                                            {% if order.status == 'pending' %}status-pending
+                                            {% elif order.status == 'confirmed' %}status-confirmed
+                                            {% elif order.status == 'designing' %}status-designing
+                                            {% elif order.status == 'revision' %}status-revision
+                                            {% elif order.status == 'completed' %}status-completed
+                                            {% elif order.status == 'cancelled' %}status-cancelled
+                                            {% endif %}">
+                                            {{ order.get_status_display }}
+                                        </span>
+                                    </span>
+                                </div>
+
+                                <!-- استایل طراحی -->
+                                <div class="meta-item">
+                                    <i class="fas fa-paint-brush" style="color: #e83e8c;"></i>
+                                    <span><strong>Style:</strong> {{ order.get_style_display }}</span>
+                                </div>
+
+                                <!-- شخصیت و لحن برند -->
+                                <div class="meta-item">
+                                    <i class="fas fa-gem" style="color: #6f42c1;"></i>
+                                    <span><strong>Personality:</strong> {{ order.get_personality_display }}</span>
+                                </div>
+
+                                <!-- ترجیحات رنگی -->
+                                <div class="meta-item" style="align-items: flex-start;">
+                                    <i class="fas fa-palette" style="color: #20c997;"></i>
+                                    <span><strong>Color Preferences:</strong> {{ order.color_preferences|safe }}</span>
+                                </div>
+
+                                <!-- حوزه کاربرد -->
+                                <div class="meta-item">
+                                    <i class="fas fa-bullseye" style="color: #fd7e14;"></i>
+                                    <span><strong>Usage:</strong> {{ order.usage|safe }}</span>
+                                </div>
+
+                                <!-- توضیحات بریف -->
+                                <div class="meta-item">
+                                    <i class="fas fa-align-left" style="color: #17a2b8;"></i>
+                                    <span><strong>Brief Text:</strong> {{ order.brief_text|safe }}</span>
+                                </div>
+
+                                <!-- بودجه (با فیلتر intcomma) -->
+                                <div class="meta-item">
+                                    <i class="fas fa-wallet" style="color: #28a745;"></i>
+                                    <span><strong>Budget:</strong> {{ order.budget|intcomma }} {{ order.currency }}</span>
+                                </div>
+
+                                <!-- ددلاین پیشنهادی (چون DateField است فقط تاریخ) -->
+                                <div class="meta-item">
+                                    <i class="fas fa-calendar-alt" style="color: #dc3545;"></i>
+                                    <span><strong>Proposed Deadline:</strong> {{ order.deadline|date:'Y/m/d' }}</span>
+                                </div>
+
+                                <!-- تاریخ ایجاد (چون DateTimeField است با ساعت) -->
+                                <div class="meta-item">
+                                    <i class="fas fa-clock" style="color: #6c757d;"></i>
+                                    <span><strong>Created At:</strong> {{ order.created_at|date:'Y/m/d - H:i' }}</span>
+                                </div>
+
+                                <!-- تاریخ بروزرسانی (اگر وجود داشت) -->
+                                {% if order.updated_at %}
+                                    <div class="meta-item">
+                                        <i class="fas fa-history" style="color: #6c757d;"></i>
+                                        <span><strong>Updated At:</strong> {{ order.updated_at|date:'Y/m/d - H:i' }}</span>
+                                    </div>
+                                {% endif %}
+
+                                <!-- یادداشت ادمین (اگر بود) -->
+                                {% if order.admin_notes %}
+                                    <div class="meta-item">
+                                        <i class="fas fa-user-shield" style="color: #ffc107;"></i>
+                                        <span><strong>Admin Notes:</strong> {{ order.admin_notes }}</span>
+                                    </div>
+                                {% endif %}
+
+                                <!-- فایل نهایی (اگر آپلود شده بود) -->
+                                {% if order.final_file %}
+                                    <div class="meta-item">
+                                        <i class="fas fa-download" style="color: #28a745;"></i>
+                                        <span><strong>Final File:</strong> <a href="{{ order.final_file.url }}" download class="text-info">Download Deliverable</a></span>
+                                    </div>
+                                {% endif %}
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+	<script>
+		function moveSlide(direction) {
+			const track = document.getElementById('sliderTrack');
+			if (!track) return;
+			
+			const slides = track.children;
+			const totalSlides = slides.length;
+			let currentIndex = parseInt(track.getAttribute('data-index') || 0);
+
+			// محاسبه ایندکس جدید
+			currentIndex += direction;
+			if (currentIndex >= totalSlides) currentIndex = 0;
+			else if (currentIndex < 0) currentIndex = totalSlides - 1;
+
+			// آپدیت ایندکس در HTML
+			track.setAttribute('data-index', currentIndex);
+
+			// حرکت دادن اسلایدر
+			// چون در CSS مقدار direction را ltr گذاشتیم، 
+			// همیشه برای حرکت به اسلاید بعدی باید مقدار منفی باشد
+			track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+		}
+
+		// مقداردهی اولیه برای جلوگیری از خطا
+		document.addEventListener('DOMContentLoaded', function() {
+			const track = document.getElementById('sliderTrack');
+			if(track) {
+				track.setAttribute('data-index', '0');
+				track.style.transform = 'translateX(0%)';
+			}
+		});
+	</script>
+
+{% endblock content %}

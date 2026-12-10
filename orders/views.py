@@ -36,8 +36,8 @@ def my_orders_view(request):
     return render(request, 'orders/my_orders.html', context)
 
 
-def my_order_details_view(request, order_name):
-    order = get_object_or_404(LogoOrder, name=order_name)
+def my_order_details_view(request, order_slug):
+    order = get_object_or_404(LogoOrder, slug=order_slug, user=request.user)
 
     context = {
         'order': order,

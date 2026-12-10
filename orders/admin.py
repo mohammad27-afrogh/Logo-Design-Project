@@ -20,3 +20,6 @@ class LogoOrderAdmin(admin.ModelAdmin):
         'created_at',
         'updated_at',
     ]
+    prepopulated_fields = {
+        'slug': ['name',]
+    }

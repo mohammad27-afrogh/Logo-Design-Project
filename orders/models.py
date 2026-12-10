@@ -45,6 +45,7 @@ class LogoOrder(models.Model):
     # --- User & Basic Info ---
     user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name='logo_orders')
     name = models.CharField(max_length=120, help_text='The brand name to be included in the design')
+    slug = models.SlugField(unique=True, blank=True, null=False, allow_unicode=True)
 
     # --- Design Details ---
     style = models.CharField(max_length=20, choices=STYLE_CHOICES, help_text='The visual style of the logo.')
