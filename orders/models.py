@@ -64,8 +64,8 @@ class LogoOrder(models.Model):
     phone_number = PhoneNumberField(
         _('phone number'), 
         region=None,  # اگر None باشد، کاربر باید کد کشور را وارد کند (مثل +98 یا +1)
-        null=True,   # اضافه شد: اجازه می‌دهد در دیتابیس خالی بماند
-        blank=True,  # اضافه شد: اجازه می‌دهد در فرم هم خالی بماند
+        null=False,   # اضافه شد: اجازه نمی‌دهد در دیتابیس خالی بماند
+        blank=False,  # اضافه شد: اجازه نمی‌دهد در فرم هم خالی بماند
         help_text=_('Enter phone number with country code (e.g., +989123456789)')
     )
 
