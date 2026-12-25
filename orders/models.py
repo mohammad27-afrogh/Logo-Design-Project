@@ -2,6 +2,8 @@ from django.db import models
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
+from phonenumber_field.modelfields import PhoneNumberField
+
 class ReferenceImage(models.Model):
     # این مدل را حتما باید داشته باشی تا ManyToMany کار کند
     image = models.ImageField(_('image'), upload_to='references/')
@@ -59,6 +61,13 @@ class LogoOrder(models.Model):
     budget = models.DecimalField(_('budget'), max_digits=12, decimal_places=0, help_text=_('Budget in Toman (e.g., 5000000).'))
     currency = models.CharField(_('currency'), max_length=3, choices=CURRENCY_CHOICES, default='USD')
     deadline = models.DateField(_('deadline'), help_text=_('Expected delivery date.'))
+    phone_number = PhoneNumberField(
+        _('phone number'), 
+        region=None,  # اگر None باشد، کاربر باید کد کشور را وارد کند (مثل +98 یا +1)
+        null=True,   # اضافه شد: اجازه می‌دهد در دیتابیس خالی بماند
+        blank=True,  # اضافه شد: اجازه می‌دهد در فرم هم خالی بماند
+        help_text=_('Enter phone number with country code (e.g., +989123456789)')
+    )
 
     # --- Assets ---
     references = models.ManyToManyField(ReferenceImage, _('references'), help_text=_('Upload reference images or provide links.'))

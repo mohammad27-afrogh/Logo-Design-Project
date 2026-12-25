@@ -1,6 +1,8 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from phonenumber_field.formfields import PhoneNumberField
+
 from .models import LogoOrder, ReferenceImage
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Layout, Submit, Row, Column, Field
@@ -31,6 +33,11 @@ class AddressFormOrder(forms.Form):
     ]
 
     name = forms.CharField(label=_('name'), required=True, max_length=120, help_text=_('The brand name to be included in the design'))
+    phone_number = PhoneNumberField(
+        label=_('phone number'), 
+        required=True,
+        help_text=_('Enter phone number with country code (e.g., +989123456789)')
+    )
     style = forms.ChoiceField(label=_('style'), required=True, choices=[('', _("The visual style of the logo..."))] + STYLE_CHOICES)
     personality = forms.ChoiceField(label=_('personality'), required=True, choices=[('', _("The brand personality..."))] + PERSONALITY_CHOICES)
     color_preferences = forms.CharField(label=_('color preferences'), required=True, max_length=200, help_text=_('Preferred colors (e.g., black and gold).'))
@@ -57,6 +64,7 @@ class AddressFormOrder(forms.Form):
         # چیدمان حرفه‌ای فیلدها با Crispy Layout
         self.helper.layout = Layout(
             'name',
+            'phone_number',
             'style',
             'personality',
             'color_preferences',
@@ -77,8 +85,9 @@ class AddressFormOrder(forms.Form):
         cleaned_data = self.cleaned_data
         ref_image = cleaned_data.pop('reference_image_file', None)
         ref_url = cleaned_data.pop('reference_url_link', None)
+        phone_number = cleaned_data.pop('phone_number', None)
 
-        order = LogoOrder.objects.create(**cleaned_data)
+        order = LogoOrder.objects.create(**cleaned_data, phone_number=phone_number)
 
         if ref_image or ref_url:
             new_ref = ReferenceImage.objects.create(

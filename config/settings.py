@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "crispy_bootstrap5",
     'ckeditor',
     'rosetta',
+    "phonenumber_field",
 
     'accounts',
     'pages',

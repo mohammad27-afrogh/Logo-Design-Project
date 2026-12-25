@@ -14,6 +14,7 @@ class LogoOrderAdmin(admin.ModelAdmin):
     list_display = [
         'user',
         'name',
+        'phone_number',
         'usage',
         'budget',
         'status',

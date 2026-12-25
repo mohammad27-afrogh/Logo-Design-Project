@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 13:21+0330\n"
-"PO-Revision-Date: 2026-12-25 13:54+0330\n"
+"POT-Creation-Date: 2026-12-25 15:15+0330\n"
+"PO-Revision-Date: 2026-12-25 15:16+0330\n"
 "Last-Translator:   <testi1@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -18,247 +18,255 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Translated-Using: django-rosetta 0.10.4\n"
 
-#: .\forms.py:11 .\models.py:15
+#: .\forms.py:13 .\models.py:17
 msgid "Minimal and simple"
 msgstr "مینیمال و ساده"
 
-#: .\forms.py:12 .\models.py:16
+#: .\forms.py:14 .\models.py:18
 msgid "Typography (text-based)"
 msgstr "تایپوگرافی (مبتنی بر متن)"
 
-#: .\forms.py:13 .\models.py:17
+#: .\forms.py:15 .\models.py:19
 msgid "Mascots (Character-based)"
 msgstr "نمادهای تبلیغاتی (شخصیت‌محور)"
 
-#: .\forms.py:14 .\models.py:18
+#: .\forms.py:16 .\models.py:20
 msgid "Classic and vintage"
 msgstr "کلاسیک و وینتیج"
 
-#: .\forms.py:15 .\models.py:19
+#: .\forms.py:17 .\models.py:21
 msgid "Modern and geometric"
 msgstr "مدرن و هندسی"
 
-#: .\forms.py:16 .\models.py:20
+#: .\forms.py:18 .\models.py:22
 msgid "Abstract"
 msgstr "انتزاعی"
 
-#: .\forms.py:20 .\models.py:24
+#: .\forms.py:22 .\models.py:26
 msgid "Formal and serious"
 msgstr "رسمی و جدی"
 
-#: .\forms.py:21 .\models.py:25
+#: .\forms.py:23 .\models.py:27
 msgid "Happy and playful"
 msgstr "شاد و بازیگوش"
 
-#: .\forms.py:22 .\models.py:26
+#: .\forms.py:24 .\models.py:28
 msgid "Luxurious and Exclusive"
 msgstr "لوکس و منحصر‌به‌فرد"
 
-#: .\forms.py:23 .\models.py:27
+#: .\forms.py:25 .\models.py:29
 msgid "Economic and General"
 msgstr "اقتصادی و عمومی"
 
-#: .\forms.py:24 .\models.py:28
+#: .\forms.py:26 .\models.py:30
 msgid "Bold and powerful"
 msgstr "جسور و قدرتمند"
 
-#: .\forms.py:25 .\models.py:29
+#: .\forms.py:27 .\models.py:31
 msgid "Elegant and dignified"
 msgstr "شیک و باوقار"
 
-#: .\forms.py:29
+#: .\forms.py:31
 msgid "Toman (تومان)"
 msgstr "تومان"
 
-#: .\forms.py:30
+#: .\forms.py:32
 msgid "US Dollar ($)"
 msgstr "دلار آمریکا ($)"
 
-#: .\forms.py:33 .\models.py:48
+#: .\forms.py:35 .\models.py:50
 msgid "name"
 msgstr "نام"
 
-#: .\forms.py:33 .\models.py:48
+#: .\forms.py:35 .\models.py:50
 msgid "The brand name to be included in the design"
 msgstr "نام برندی که باید در طراحی گنجانده شود"
 
-#: .\forms.py:34 .\models.py:52
+#: .\forms.py:37 .\models.py:65
+msgid "phone number"
+msgstr "شماره تلفن"
+
+#: .\forms.py:39 .\models.py:69
+msgid "Enter phone number with country code (e.g., +989123456789)"
+msgstr "شماره تلفن را همراه با کد کشور وارد کنید (مثلاً: 989123456789+)"
+
+#: .\forms.py:41 .\models.py:54
 msgid "style"
 msgstr "استایل"
 
-#: .\forms.py:34
+#: .\forms.py:41
 msgid "The visual style of the logo..."
 msgstr "سبک بصری لوگو..."
 
-#: .\forms.py:35 .\models.py:53
+#: .\forms.py:42 .\models.py:55
 msgid "personality"
 msgstr "شخصیت"
 
-#: .\forms.py:35
+#: .\forms.py:42
 msgid "The brand personality..."
 msgstr "شخصیت برند..."
 
-#: .\forms.py:36 .\models.py:54
+#: .\forms.py:43 .\models.py:56
 msgid "color preferences"
 msgstr "ترجیحات رنگی"
 
-#: .\forms.py:36 .\models.py:54
+#: .\forms.py:43 .\models.py:56
 msgid "Preferred colors (e.g., black and gold)."
 msgstr "رنگ‌های مورد نظر (برای مثال، سیاه و طلایی)."
 
-#: .\forms.py:37 .\models.py:55
+#: .\forms.py:44 .\models.py:57
 msgid "usage"
 msgstr "کاربرد"
 
-#: .\forms.py:37 .\models.py:55
+#: .\forms.py:44 .\models.py:57
 msgid "Target usage (e.g., website, business card, etc.)."
 msgstr "کاربرد مورد نظر (مانند وب‌سایت، کارت ویزیت و غیره)."
 
-#: .\forms.py:39 .\models.py:58
+#: .\forms.py:46 .\models.py:60
 msgid "brief text"
 msgstr "متن کوتاه"
 
-#: .\forms.py:39
+#: .\forms.py:46
 msgid "Detailed description."
 msgstr "توضیحات دقیق."
 
-#: .\forms.py:42 .\models.py:60
+#: .\forms.py:49 .\models.py:62
 msgid "currency"
 msgstr "واحد پول"
 
-#: .\forms.py:43 .\models.py:59
+#: .\forms.py:50 .\models.py:61
 msgid "budget"
 msgstr "بودجه"
 
-#: .\forms.py:43
+#: .\forms.py:50
 msgid "Your estimated budget."
 msgstr "بودجه تخمینی شما."
 
-#: .\forms.py:45 .\models.py:61
+#: .\forms.py:52 .\models.py:63
 msgid "deadline"
 msgstr "مهلت"
 
-#: .\forms.py:45 .\models.py:61
+#: .\forms.py:52 .\models.py:63
 msgid "Expected delivery date."
 msgstr "تاریخ تحویل مورد انتظار."
 
-#: .\forms.py:47
+#: .\forms.py:54
 msgid "reference image file"
 msgstr "فایل تصویر مرجع"
 
-#: .\forms.py:47
+#: .\forms.py:54
 msgid "Upload a reference image or sketch."
 msgstr "یک تصویر مرجع یا طرح اولیه بارگذاری کنید."
 
-#: .\forms.py:48
+#: .\forms.py:55
 msgid "reference url link"
 msgstr "لینک مرجع"
 
-#: .\forms.py:48
+#: .\forms.py:55
 msgid "Provide a URL link (e.g., Pinterest)."
 msgstr "یک لینک (URL) ارائه دهید (برای مثال، پینترست)."
 
-#: .\models.py:7
+#: .\models.py:9
 msgid "image"
 msgstr "تصویر"
 
-#: .\models.py:8
+#: .\models.py:10
 msgid "url"
 msgstr "نشانی وب"
 
-#: .\models.py:8
+#: .\models.py:10
 msgid "Link to Pinterest or other sources"
 msgstr "لینک به پینترست یا سایر منابع"
 
-#: .\models.py:33
+#: .\models.py:35
 msgid "Pending review"
 msgstr "در انتظار بررسی"
 
-#: .\models.py:34
+#: .\models.py:36
 msgid "Confirmed & Approved"
 msgstr "تأیید و تصویب شد"
 
-#: .\models.py:35
+#: .\models.py:37
 msgid "In Progress (Designing)"
 msgstr "در حال انجام (طراحی)"
 
-#: .\models.py:36
+#: .\models.py:38
 msgid "Under Revision"
 msgstr "در حال بازنگری"
 
-#: .\models.py:37
+#: .\models.py:39
 msgid "Completed & Delivered"
 msgstr "تکمیل و تحویل داده شد"
 
-#: .\models.py:38
+#: .\models.py:40
 msgid "Cancelled"
 msgstr "لغو شد"
 
-#: .\models.py:42
+#: .\models.py:44
 msgid "Toman"
 msgstr "تومان"
 
-#: .\models.py:43
+#: .\models.py:45
 msgid "USD ($)"
 msgstr "دلار آمریکا ($)"
 
-#: .\models.py:47
+#: .\models.py:49
 msgid "user"
 msgstr "کاربر"
 
-#: .\models.py:49
+#: .\models.py:51
 msgid "slug"
 msgstr "شناسه متنی"
 
-#: .\models.py:52
+#: .\models.py:54
 msgid "The visual style of the logo."
 msgstr "سبک بصری لوگو."
 
-#: .\models.py:53
+#: .\models.py:55
 msgid "The brand personality (e.g., formal, playful, or luxury)."
 msgstr "شخصیت برند (برای مثال: رسمی، بازیگوش یا لوکس)."
 
-#: .\models.py:58
+#: .\models.py:60
 msgid "Detailed description of the brand and requirements."
 msgstr "شرح دقیق برند و الزامات."
 
-#: .\models.py:59
+#: .\models.py:61
 msgid "Budget in Toman (e.g., 5000000)."
 msgstr "بودجه به تومان (مثلاً ۵۰۰۰۰۰۰)."
 
-#: .\models.py:64
+#: .\models.py:73
 msgid "references"
 msgstr "منابع"
 
-#: .\models.py:64
+#: .\models.py:73
 msgid "Upload reference images or provide links."
 msgstr "تصاویر مرجع را بارگذاری کنید یا لینک‌ها را ارائه دهید."
 
-#: .\models.py:67
+#: .\models.py:76
 msgid "status"
 msgstr "وضعیت"
 
-#: .\models.py:68
+#: .\models.py:77
 msgid "admin notes"
 msgstr "یادداشت‌های مدیر"
 
-#: .\models.py:68
+#: .\models.py:77
 msgid "Internal notes for admin use only."
 msgstr "یادداشت‌های داخلی؛ صرفاً جهت استفاده مدیر."
 
-#: .\models.py:69
+#: .\models.py:78
 msgid "final file"
 msgstr "فایل نهایی"
 
-#: .\models.py:69
+#: .\models.py:78
 msgid "The final high-resolution design files."
 msgstr "فایل‌های نهایی طرح با وضوح بالا."
 
-#: .\models.py:72
+#: .\models.py:81
 msgid "created at"
 msgstr "ایجادشده در"
 
-#: .\models.py:73
+#: .\models.py:82
 msgid "updated at"
 msgstr "به‌روزرسانی‌شده در"
 
