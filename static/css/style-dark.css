@@ -1058,12 +1058,27 @@ blockquote:before,
 }
 
 /* Logo */
-.header-main .logo {
+/* .header-main .logo {
     text-align: center;
 	padding: 0px 0px;
 	border-left-color: #0e0f10;
     border-bottom: 5px solid #0e0f10;
+} */
+.header-main .logo {
+    text-align: center;
+    padding: 0px 0px;
+    border-left-color: #0e0f10;
+    border-bottom: 5px solid #0e0f10;
 }
+
+/* این بخش را اضافه کنید برای کنترل اندازه عکس */
+.header-main .logo img {
+    width: 80px;      /* اندازه عرض را از اینجا تغییر دهید */
+    height: auto;       /* ارتفاع را خودکار بگذارید تا نسبت ابعاد عکس حفظ شود و دفرمه نشود */
+    display: block;     /* برای جلوگیری از ایجاد فاصله اضافی در زیر عکس */
+    margin: 0 auto;     /* اگر می‌خواهید عکس دقیقاً در مرکز باشد */
+}
+
 
 .header-mobile {
     position: fixed;

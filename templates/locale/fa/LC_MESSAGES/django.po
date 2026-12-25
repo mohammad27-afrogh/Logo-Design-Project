@@ -1,0 +1,221 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 11:21+0330\n"
+"PO-Revision-Date: 2026-12-25 11:26+0330\n"
+"Last-Translator:   <testi1@gmail.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translated-Using: django-rosetta 0.10.4\n"
+
+#: .\account\login.html:7
+msgid "Login to Vero Design"
+msgstr "ورود به Vero Design"
+
+#: .\account\login.html:28 .\account\signup.html:38
+msgid "Login"
+msgstr "ورود"
+
+#: .\account\login.html:29 .\account\login.html:33 .\account\signup.html:39
+#: .\account\signup.html:43
+msgid "to vero design"
+msgstr "به Vero Design"
+
+#: .\account\login.html:32 .\account\signup.html:42
+msgid "SignUp"
+msgstr "ثبت‌ نام"
+
+#: .\account\login.html:40
+msgid "Login to user account"
+msgstr "ورود به حساب کاربری"
+
+#: .\account\login.html:46
+msgid "login to vero design"
+msgstr "ورود به Vero Design"
+
+#: .\account\logout.html:6
+msgid "Logout to Vero Design"
+msgstr "خروج از Vero Design"
+
+#: .\account\logout.html:26
+msgid "?Are you sure you want to log out"
+msgstr "آیا مطمئن هستید که می‌خواهید خارج شوید؟"
+
+#: .\account\logout.html:36
+msgid "!Yes, I'm sure. Get out"
+msgstr "بله، مطمئنم. برو بیرون!"
+
+#: .\account\password_change.html:7
+#| msgid "Chenge Password"
+msgid "Change Password"
+msgstr "تغییر رمز عبور"
+
+#: .\account\password_change.html:27
+#| msgid "Chenge Password"
+msgid "Change password"
+msgstr "تغییر رمز عبور"
+
+#: .\account\password_change.html:38 .\account\password_reset_done.html:3
+#| msgid "Chenge Password"
+msgid "save Change password"
+msgstr "ذخیره تغییر رمز عبور"
+
+#: .\account\password_change_done.html:6
+msgid "Password Change Done"
+msgstr "تغییر رمز عبور انجام شد"
+
+#: .\account\password_change_done.html:28
+msgid ".Your Password Was Changed"
+msgstr "رمز عبور شما تغییر کرد."
+
+#: .\account\password_change_done.html:37
+msgid "Return to the login page"
+msgstr "بازگشت به صفحه ورود"
+
+#: .\account\password_reset.html:7
+msgid "Password Reset"
+msgstr "بازنشانی گذرواژه"
+
+#: .\account\password_reset.html:28
+msgid "?Forgot password"
+msgstr "رمز عبور را فراموش کرده‌اید؟"
+
+#: .\account\password_reset.html:34
+msgid ".Forgot your password? Enter your email"
+msgstr "رمز عبور خود را فراموش کرده‌اید؟ ایمیل خود را وارد کنید."
+
+#: .\account\password_reset.html:40
+msgid "Password recovery"
+msgstr "بازیابی رمز عبور"
+
+#: .\account\password_reset_done.html:6
+msgid "Password Reset Done"
+msgstr "بازنشانی گذرواژه انجام شد"
+
+#: .\account\password_reset_done.html:28
+msgid "!Verification email sent successfully"
+msgstr "ایمیل تأیید با موفقیت ارسال شد!"
+
+#: .\account\password_reset_done.html:34
+msgid ".We have sent you an email with a verification link"
+msgstr "ما ایمیلی حاوی لینک تأیید برای شما ارسال کرده‌ایم."
+
+#: .\account\password_reset_done.html:35
+msgid ""
+",Please check your inbox. If you do not receive the email within a few "
+"minutes"
+msgstr ""
+"لطفاً صندوق ورودی خود را بررسی کنید. اگر ظرف چند دقیقه ایمیل را دریافت "
+"نکردید،"
+
+#: .\account\password_reset_done.html:36
+msgid ",please also check your spam folder. Otherwise"
+msgstr "لطفاً پوشه اسپم (هرزنامه) خود را نیز بررسی کنید. در غیر این صورت،"
+
+#: .\account\password_reset_done.html:37
+msgid ".if you do not receive it, please contact us for further assistance"
+msgstr ""
+"اگر آن را دریافت نکردید، لطفاً برای دریافت کمک بیشتر با ما تماس بگیرید."
+
+#: .\account\password_reset_done.html:42
+msgid "Contact Us"
+msgstr "تماس با ما"
+
+#: .\account\signup.html:7
+#| msgid "Sign Up / Log in"
+msgid "SignUp to Vero Design"
+msgstr "ثبت‌نام در Vero Design"
+
+#: .\account\signup.html:49
+msgid "Signup to user account"
+msgstr "ثبت‌ نام حساب کاربری"
+
+#: .\account\signup.html:59
+msgid "Privacy"
+msgstr "حریم خصوصی"
+
+#: .\account\signup.html:59
+msgid "and"
+msgstr "و"
+
+#: .\account\signup.html:59
+msgid "Terms of the rules"
+msgstr "شرایط و مقررات"
+
+#: .\account\signup.html:60
+msgid ""
+"I have read the terms of use of the Vero Design website services and agree "
+"to all of them."
+msgstr ""
+"من شرایط استفاده از خدمات وب‌ سایت Vero Design را مطالعه کرده‌ام و با تمام "
+"آن‌ها موافقم."
+
+#: .\account\signup.html:65
+msgid "signup to vero design"
+msgstr "ثبت‌نام در Vero Design"
+
+#: .\home.html:42
+msgid "Your brand deserves the best"
+msgstr "برند شما شایسته بهترین‌هاست"
+
+#: .\home.html:45
+msgid "Creative Logo Design"
+msgstr "طراحی لوگوی خلاقانه"
+
+#: .\home.html:46
+msgid "Distinct Brand Identity"
+msgstr "هویت برند متمایز"
+
+#: .\home.html:47
+msgid "Build Customer Trust"
+msgstr "اعتماد مشتری را جلب کنید"
+
+#: .\home.html:48
+msgid "Target Market Growth"
+msgstr "رشد بازار هدف"
+
+#: .\home.html:55
+msgid "Build My Brand Identity"
+msgstr "هویت برندم را بسازید"
+
+#: .\partials\navbar.html:14 .\partials\navbar.html:36
+msgid "Home"
+msgstr "خانه"
+
+#: .\partials\navbar.html:17
+msgid "Log Out"
+msgstr "خروج"
+
+#: .\partials\navbar.html:20
+msgid "Chenge Password"
+msgstr "تغییر رمز عبور"
+
+#: .\partials\navbar.html:23
+msgid "My Orders"
+msgstr "سفارش‌های من"
+
+#: .\partials\navbar.html:26 .\partials\navbar.html:42
+msgid "About Us"
+msgstr "درباره ما"
+
+#: .\partials\navbar.html:29 .\partials\navbar.html:45
+msgid "Portfolio"
+msgstr "نمونه‌کارها"
+
+#: .\partials\navbar.html:32 .\partials\navbar.html:48
+msgid "Blog"
+msgstr "وبلاگ"
+
+#: .\partials\navbar.html:39
+msgid "Sign Up / Log in"
+msgstr "ثبت‌نام / ورود"

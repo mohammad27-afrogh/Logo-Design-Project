@@ -1,5 +1,6 @@
 {% extends '_base.html' %}
 {% load static %}
+{% load i18n %}
 
 
 {% block page_title %}
@@ -38,20 +39,20 @@
 
 				<!-- Banner -->
 				<div class="banner">
-					<h1>Your brand deserves the best</h1>
+					<h1>{% trans 'Your brand deserves the best' %}</h1>
 					<p class="cd-headline rotate-1">
 						<span class="cd-words-wrapper">
-						<b class="is-visible">Creative Logo Design</b> <!-- حس هنری -->
-						<b>Distinct Brand Identity</b>   <!-- حس خاص بودن -->
-						<b>Build Customer Trust</b>      <!-- حس بیزینسی -->
-						<b>Target Market Growth</b>      <!-- حس سودآوری -->
+						<b class="is-visible">{% trans 'Creative Logo Design' %}</b> <!-- حس هنری -->
+						<b>{% trans 'Distinct Brand Identity' %}</b>   <!-- حس خاص بودن -->
+						<b>{% trans 'Build Customer Trust' %}</b>      <!-- حس بیزینسی -->
+						<b>{% trans 'Target Market Growth' %}</b>      <!-- حس سودآوری -->
 						</span>
 					</p>
 					<div class="blog-post">
 						<div class="content">
 							<div class="detalis">
 								<a href="{% url 'order:order_create' %}" class="btn-st">
-									Build My Brand Identity
+									{% trans 'Build My Brand Identity' %}
 								</a>
 							</div>
 						</div>

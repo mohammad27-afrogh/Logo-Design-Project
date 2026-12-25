@@ -1,8 +1,9 @@
 {% extends '_base.html' %}
 {% load static %}
+{% load i18n %}
 
 {% block page_title %}
-    Logout to Vero Design
+    {% trans 'Logout to Vero Design' %}
 {% endblock page_title %}
 
 {% block content %}
@@ -22,7 +23,7 @@
                                 <!-- تب‌های بالا وسط‌چین شده با حاشیه سبز -->
                                 <div class="account-box-headline d-flex justify-content-center align-items-center pb-3 mb-4" style="border-bottom: 1px solid #28a745;">
                                     <h5 for="remember" class="remember-me mr-0">
-                                        <b>?Are you sure you want to log out</b>
+                                        <b>{% trans '?Are you sure you want to log out' %}</b>
                                     </h5>
                                 </div>
 
@@ -32,7 +33,7 @@
                                             {% csrf_token %}
                                             <div class="form-row-account mt-4">
                                                 <div class="col-lg-12 col-sm-12 text-center">
-                                                    <button type="submit" class="btn btn-st w-50 py-2">!Yes, I'm sure. Get out</button>
+                                                    <button type="submit" class="btn btn-st w-50 py-2">{% trans "!Yes, I'm sure. Get out" %}</button>
                                                 </div>
                                             </div>
                                         </form>

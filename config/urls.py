@@ -17,19 +17,29 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include, re_path
 from django.conf.urls.static import static
-
 from django.conf import settings
+from django.conf.urls.i18n import i18n_patterns # این را حتما اضافه کنید
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # این بخش‌ها خارج از i18n_patterns هستند تا همیشه ثابت بمانند
     path('accounts/', include('accounts.urls')),
+]
+
+# تمام بخش‌هایی که نیاز به ترجمه دارند (هم متن‌های کد و هم مدل‌ها) را اینجا می‌گذاریم
+urlpatterns += i18n_patterns(
     path('', include('pages.urls')),
     path('orders/', include('orders.urls')),
     path('portfolio/', include('portfolio.urls')),
     path('blogs/', include('blogs.urls')),
-]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    prefix_default_language=False # این باعث می‌شود زبان پیش‌فرض در URL نمایش داده شود
+)
 
+# اضافه کردن مسیر Rosetta و فایل‌های Media
 if 'rosetta' in settings.INSTALLED_APPS:
     urlpatterns += [
         re_path(r'^rosetta/', include('rosetta.urls'))
     ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

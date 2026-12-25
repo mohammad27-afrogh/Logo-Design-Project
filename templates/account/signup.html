@@ -1,9 +1,10 @@
 {% extends '_base.html' %}
 {% load static %}
 {% load crispy_forms_tags %}
+{% load i18n %}
 
 {% block page_title %}
-    SignUp to Vero Design
+    {% trans 'SignUp to Vero Design' %}
 {% endblock page_title %}
 
 {% block extra_css %}
@@ -34,18 +35,18 @@
                                 <div class="account-box-headline d-flex justify-content-center align-items-center pb-3 mb-4" style="border-bottom: 1px solid #28a745;">
                                     <div class="d-flex p-1 rounded" style="border: 1px solid #28a745; background-color: #111;">
                                         <a href="{% url 'account_login' %}" class="register-ds text-decoration-none px-4 py-2 rounded text-white ml-2">
-                                            <span class="title d-block font-weight-bold text-center">Login</span>
-                                            <span class="sub-title text-light small d-block text-center">to vero design</span>
+                                            <span class="title d-block font-weight-bold text-center">{% trans 'Login' %}</span>
+                                            <span class="sub-title text-light small d-block text-center">{% trans 'to vero design' %}</span>
                                         </a>
                                         <a href="{% url 'account_signup' %}" class="login-ds active text-decoration-none px-4 py-2 rounded text-white" style="background-color: #28a745;">
-                                            <span class="title d-block font-weight-bold text-center">SignUp</span>
-                                            <span class="sub-title text-muted small d-block text-center">to vero design</span>
+                                            <span class="title d-block font-weight-bold text-center">{% trans 'SignUp' %}</span>
+                                            <span class="sub-title text-muted small d-block text-center">{% trans 'to vero design' %}</span>
                                         </a>
                                     </div>
                                 </div>
                                 <div class="Signup-to-account">
                                     <div class="account-box-content">
-                                        <h4 class="mb-3 text-center text-white">Signup to user account</h4>
+                                        <h4 class="mb-3 text-center text-white">{% trans 'Signup to user account' %}</h4>
                                         <form action="" method="POST" class="form-account text-right">
                                             {% csrf_token %}
                                             {{ form|crispy }}
@@ -55,13 +56,13 @@
                                                     <span class="ui-checkbox-check"></span>
                                                 </label>
                                                 <label for="remember" class="remember-me mr-0">
-                                                    <a href="{% url 'page:privacy' %}">Privacy</a> and <a href="{% url 'page:privacy' %}">Terms of the rules</a>
-                                                    I have read the terms of use of the voltage bartar website services and agree to all of them.
+                                                    <a href="{% url 'page:privacy' %}">{% trans 'Privacy' %}</a> {% trans 'and' %} <a href="{% url 'page:privacy' %}">{% trans 'Terms of the rules' %}</a>
+                                                    {% trans 'I have read the terms of use of the Vero Design website services and agree to all of them.' %}
                                                 </label>
                                             </div>
                                             <div class="form-row-account mt-4">
                                                 <div class="col-lg-12 col-sm-12 text-center">
-                                                    <button type="submit" class="btn btn-st w-50 py-2">signup to vero design</button>
+                                                    <button type="submit" class="btn btn-st w-50 py-2">{% trans 'signup to vero design' %}</button>
                                                 </div>
                                             </div>
                                         </form>
