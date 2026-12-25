@@ -1,8 +1,9 @@
 {% extends '_base.html' %}
 {% load static %}
+{% load i18n %}
 
 {% block page_title %}
-    Search Results for : {{ query }}
+    {% trans 'Search Results for' %} : {{ query }}
 {% endblock page_title %}
 
 {% block content %}
@@ -15,10 +16,10 @@
 	<!--Blog Page-->
 	<div class="blog-list" data-simplebar>
 		<div class="blog-head">
-			<h2>Blog</h2>
+			<h2>{% trans 'Blog' %}</h2>
 			<ul class="blog-breadcrumb">
-				<li><a href="{% url 'blog:blogs' %}">Blog</a></li>
-				<li>Search Results for : {{ query }}</li>
+				<li><a href="{% url 'blog:blogs' %}">{% trans 'Blog' %}</a></li>
+				<li>{% trans 'Search Results for' %} : {{ query }}</li>
 			</ul>
 		</div>
         {% if results %}
@@ -42,7 +43,7 @@
                                             </ul>
                                             <h4><a href="{% url 'blog:blog_detail_by_slug' blog.slug %}">{{ blog.name }}</a></h4>
                                             <div class="text">{{ blog.description|truncatewords:30 }}</div>
-                                            <a href="{% url 'blog:blog_detail_by_slug' blog.slug %}" class="btn-st">Read more</a>
+                                            <a href="{% url 'blog:blog_detail_by_slug' blog.slug %}" class="btn-st">{% trans 'Read more' %}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -72,7 +73,9 @@
                 <!-- محدودکردن عرض کادر با استفاده از w-50 یا style custom -->
                 <div class="alert alert-warning w-75 text-center shadow-sm" role="alert" style="max-width: 400px;">
                     <i class="fas fa-exclamation-triangle mb-2 d-block" style="font-size: 1.5rem;"></i>
-                    No articles found matching {{ query }}
+                    {% blocktrans with query_text=query %}
+                        No articles found matching {{ query_text }}
+                    {% endblocktrans %}
                 </div>
             
             </div>

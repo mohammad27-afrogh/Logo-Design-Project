@@ -1,15 +1,16 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from ckeditor.fields import RichTextField
 
 class AboutUs(models.Model):
-    title = models.CharField(max_length=100, verbose_name="Page Title")
+    title = models.CharField(max_length=100, verbose_name=_("Page Title"))
     slug = models.SlugField(
         unique=True, 
         blank=True, 
         null=False, 
         allow_unicode=True, 
-        verbose_name="URL Slug"
+        verbose_name=_("URL Slug")
     )
     
     # تصویر اصلی صفحه (مثلاً عکسی که در بالای صفحه درباره من قرار می‌گیرد)
@@ -17,28 +18,28 @@ class AboutUs(models.Model):
         upload_to='about_us/', 
         blank=True, 
         null=True, 
-        verbose_name="Hero Image"
+        verbose_name=_("Hero Image")
     )
     
     # توضیحات اصلی (استفاده از RichTextField برای فرمت‌بندی متن)
-    description = RichTextField(verbose_name="Main Description")
+    description = RichTextField(verbose_name=_("Main Description"))
     
     # بخشی برای متن کوتاه یا شعار (Slogan) که معمولاً زیر عنوان قرار می‌گیرد
     slogan = models.CharField(
         max_length=255, 
         blank=True, 
         null=True, 
-        verbose_name="Location (e.g. Tehran, Iran)"
+        verbose_name=_("Location (e.g. Tehran, Iran)")
     )
 
     # برای اینکه بتوانیم صفحه را مدیریت کنیم (مثلاً اگر دو نسخه داشتیم)
     is_active = models.BooleanField(
         default=True, 
-        verbose_name="Is Active"
+        verbose_name=_("Is Active")
     )
     
     # فیلد برای مدیریت زمان تغییرات (بسیار مفید برای سئو و بررسی محتوا)
-    updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_("Last Updated"))
 
     class Meta:
         verbose_name = "About Us"
@@ -53,26 +54,26 @@ class AboutIconInfo(models.Model):
     Model for the small icon info sections (e.g., Years of Experience, Projects Completed).
     """
     COMMON_ICONS = [
-        ('fas fa-award', '🏆 Award/Achievement'),
-        ('fas fa-certificate', '📜 Certificate'),
-        ('fas fa-user-astronaut', '👨‍🚀 Freelancer'),
-        ('fas fa-clock', '⏰ Time/Experience'),
-        ('fas fa-check-circle', '✅ Completed/Verified'),
-        ('fas fa-briefcase', '💼 Projects/Work'),
-        ('fas fa-lightbulb', '💡 Idea/Creativity'),
-        ('fas fa-tools', '🛠️ Tools/Services'),
-        ('fas fa-star', '⭐ Rating/Star'),
+        ('fas fa-award', _('🏆 Award/Achievement')),
+        ('fas fa-certificate', _('📜 Certificate')),
+        ('fas fa-user-astronaut', _('👨‍🚀 Freelancer')),
+        ('fas fa-clock', _('⏰ Time/Experience')),
+        ('fas fa-check-circle', _('✅ Completed/Verified')),
+        ('fas fa-briefcase', _('💼 Projects/Work')),
+        ('fas fa-lightbulb', _('💡 Idea/Creativity')),
+        ('fas fa-tools', _('🛠️ Tools/Services')),
+        ('fas fa-star', _('⭐ Rating/Star')),
     ]
 
-    title = models.CharField(max_length=100, verbose_name="Main Title")
-    subtitle = models.CharField(max_length=100, verbose_name="Subtitle")
+    title = models.CharField(max_length=100, verbose_name=_("Main Title"))
+    subtitle = models.CharField(max_length=100, verbose_name=_("Subtitle"))
     icon_class = models.CharField(
         max_length=50, 
         choices=COMMON_ICONS,
-        help_text="Select from the list or type a custom FontAwesome class (e.g., 'fas fa-cog').",
-        verbose_name="Icon Class"
+        help_text=_("Select from the list or type a custom FontAwesome class (e.g., 'fas fa-cog')."),
+        verbose_name=_("Icon Class")
     )
-    order = models.PositiveIntegerField(default=0, verbose_name="Display Order")
+    order = models.PositiveIntegerField(default=0, verbose_name=_("Display Order"))
 
     class Meta:
         ordering = ['order']
@@ -88,25 +89,25 @@ class Service(models.Model):
     Model for the 'Our Services' section.
     """
     COMMON_ICONS = [
-        ('fas fa-lightbulb', '💡 Lighting/Lightbulb'),
-        ('fas fa-tools', '🛠️ Installation/Tools'),
-        ('fas fa-bolt', '⚡ Electricity/Power'),
-        ('fas fa-home', '🏠 Home/Construction'),
-        ('fas fa-project-diagram', '📐 Design/Planning'),
-        ('fas fa-shield-alt', '🛡️ Protection/Safety'),
-        ('fas fa-cog', '⚙️ Maintenance/Settings'),
-        ('fas fa-truck', '🚚 Delivery/Logistics'),
+        ('fas fa-lightbulb', _('💡 Lighting/Lightbulb')),
+        ('fas fa-tools', _('🛠️ Installation/Tools')),
+        ('fas fa-bolt', _('⚡ Electricity/Power')),
+        ('fas fa-home', _('🏠 Home/Construction')),
+        ('fas fa-project-diagram', _('📐 Design/Planning')),
+        ('fas fa-shield-alt', _('🛡️ Protection/Safety')),
+        ('fas fa-cog', _('⚙️ Maintenance/Settings')),
+        ('fas fa-truck', _('🚚 Delivery/Logistics')),
     ]
 
-    title = models.CharField(max_length=200, verbose_name="Service Title")
-    description = models.TextField(verbose_name="Service Description")
+    title = models.CharField(max_length=200, verbose_name=_("Service Title"))
+    description = models.TextField(verbose_name=_("Service Description"))
     icon_class = models.CharField(
         max_length=50, 
         choices=COMMON_ICONS,
-        help_text="Select from the list or type a custom FontAwesome class.",
-        verbose_name="Icon Class"
+        help_text=_("Select from the list or type a custom FontAwesome class."),
+        verbose_name=_("Icon Class")
     )
-    order = models.PositiveIntegerField(default=0, verbose_name="Display Order")
+    order = models.PositiveIntegerField(default=0, verbose_name=_("Display Order"))
 
     class Meta:
         ordering = ['order']
@@ -118,9 +119,9 @@ class Service(models.Model):
 
 
 class Privacy(models.Model):
-    title = models.CharField(max_length=100)
-    slug = models.SlugField(unique=True, blank=True, null=False, allow_unicode=True)
-    description = RichTextField()
+    title = models.CharField(_('title privacy'), max_length=100)
+    slug = models.SlugField(_('slug'), unique=True, blank=True, null=False, allow_unicode=True)
+    description = RichTextField(_('privacy description'))
 
     class Meta:
         verbose_name = 'privacy'
@@ -136,33 +137,33 @@ class SocialLink(models.Model):
     """
     # لیست شبکه‌های اجتماعی همراه با ایموجی برای دسترسی سریع‌تر و ظاهر بهتر در ادمین
     SOCIAL_ICONS = [
-        ('fab fa-instagram', '📸 Instagram'),
-        ('fab fa-linkedin', '💼 LinkedIn'),
-        ('fab fa-behance', '🎨 Behance'),
-        ('fab fa-telegram', '✈️ Telegram'),
-        ('fab fa-whatsapp', '💬 WhatsApp'),
-        ('fab fa-twitter', '🐦 Twitter/X'),
-        ('fab fa-facebook', '👥 Facebook'),
-        ('fab fa-youtube', '🎬 YouTube'),
-        ('fas fa-envelope', '✉️ Email'),
-        ('fas fa-phone', '📞 Phone'),
+        ('fab fa-instagram', _('📸 Instagram')),
+        ('fab fa-linkedin', _('💼 LinkedIn')),
+        ('fab fa-behance', _('🎨 Behance')),
+        ('fab fa-telegram', _('✈️ Telegram')),
+        ('fab fa-whatsapp', _('💬 WhatsApp')),
+        ('fab fa-twitter', _('🐦 Twitter/X')),
+        ('fab fa-facebook', _('👥 Facebook')),
+        ('fab fa-youtube', _('🎬 YouTube')),
+        ('fas fa-envelope', _('✉️ Email')),
+        ('fas fa-phone', _('📞 Phone')),
     ]
 
     platform_name = models.CharField(
         max_length=50, 
-        verbose_name="Platform Name"
+        verbose_name=_("Platform Name")
     )
     
     url = models.URLField(
-        verbose_name="Social URL"
+        verbose_name=_("Social URL")
     )
     
     icon_class = models.CharField(
         max_length=50, 
         choices=SOCIAL_ICONS,
         default='fab fa-instagram',
-        help_text="Select the social icon from the list.",
-        verbose_name="Icon Class"
+        help_text=_("Select the social icon from the list."),
+        verbose_name=_("Icon Class")
     )
 
     class Meta:

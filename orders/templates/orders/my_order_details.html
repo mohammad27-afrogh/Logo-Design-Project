@@ -1,6 +1,7 @@
 {% extends '_base.html' %}
 {% load static %}
 {% load humanize %}
+{% load i18n %}
 
 
 {% block page_title %}
@@ -154,7 +155,7 @@
                         </div>
                     {% empty %}
                         <div class="custom-slide text-center text-white p-5">
-                            <p>No Images Available</p>
+                            <p>{% trans 'No Images Available' %}</p>
                         </div>
                     {% endfor %}
                 </div>
@@ -180,13 +181,13 @@
                                 <!-- نام سفارش -->
                                 <div class="meta-item">
                                     <i class="fas fa-signature" style="color: #007bff;"></i>
-                                    <span><strong>Name:</strong> {{ order.name }}</span>
+                                    <span><strong>{% trans 'Name' %} :</strong> {{ order.name }}</span>
                                 </div>
 
                                 <!-- وضعیت (با کادر رنگی مخصوص) -->
                                 <div class="meta-item align-items-center">
                                     <i class="fas fa-info-circle" style="color: #ffc107;"></i>
-                                    <span><strong>Status:</strong> 
+                                    <span><strong>{% trans 'Status' %} :</strong> 
                                         <span class="order-status-badge 
                                             {% if order.status == 'pending' %}status-pending
                                             {% elif order.status == 'confirmed' %}status-confirmed
@@ -203,56 +204,56 @@
                                 <!-- استایل طراحی -->
                                 <div class="meta-item">
                                     <i class="fas fa-paint-brush" style="color: #e83e8c;"></i>
-                                    <span><strong>Style:</strong> {{ order.get_style_display }}</span>
+                                    <span><strong>{% trans 'Style' %} :</strong> {{ order.get_style_display }}</span>
                                 </div>
 
                                 <!-- شخصیت و لحن برند -->
                                 <div class="meta-item">
                                     <i class="fas fa-gem" style="color: #6f42c1;"></i>
-                                    <span><strong>Personality:</strong> {{ order.get_personality_display }}</span>
+                                    <span><strong>{% trans 'Personality' %} :</strong> {{ order.get_personality_display }}</span>
                                 </div>
 
                                 <!-- ترجیحات رنگی -->
                                 <div class="meta-item" style="align-items: flex-start;">
                                     <i class="fas fa-palette" style="color: #20c997;"></i>
-                                    <span><strong>Color Preferences:</strong> {{ order.color_preferences|safe }}</span>
+                                    <span><strong>{% trans 'Color Preferences' %} :</strong> {{ order.color_preferences|safe }}</span>
                                 </div>
 
                                 <!-- حوزه کاربرد -->
                                 <div class="meta-item">
                                     <i class="fas fa-bullseye" style="color: #fd7e14;"></i>
-                                    <span><strong>Usage:</strong> {{ order.usage|safe }}</span>
+                                    <span><strong>{% trans 'Usage' %} :</strong> {{ order.usage|safe }}</span>
                                 </div>
 
                                 <!-- توضیحات بریف -->
                                 <div class="meta-item">
                                     <i class="fas fa-align-left" style="color: #17a2b8;"></i>
-                                    <span><strong>Brief Text:</strong> {{ order.brief_text|safe }}</span>
+                                    <span><strong>{% trans 'Brief Text' %} :</strong> {{ order.brief_text|safe }}</span>
                                 </div>
 
                                 <!-- بودجه (با فیلتر intcomma) -->
                                 <div class="meta-item">
                                     <i class="fas fa-wallet" style="color: #28a745;"></i>
-                                    <span><strong>Budget:</strong> {{ order.budget|intcomma }} {{ order.currency }}</span>
+                                    <span><strong>{% trans 'Budget' %} :</strong> {{ order.budget|intcomma }} {{ order.currency }}</span>
                                 </div>
 
                                 <!-- ددلاین پیشنهادی (چون DateField است فقط تاریخ) -->
                                 <div class="meta-item">
                                     <i class="fas fa-calendar-alt" style="color: #dc3545;"></i>
-                                    <span><strong>Proposed Deadline:</strong> {{ order.deadline|date:'Y/m/d' }}</span>
+                                    <span><strong>{% trans 'Proposed Deadline' %} :</strong> {{ order.deadline|date:'Y/m/d' }}</span>
                                 </div>
 
                                 <!-- تاریخ ایجاد (چون DateTimeField است با ساعت) -->
                                 <div class="meta-item">
                                     <i class="fas fa-clock" style="color: #6c757d;"></i>
-                                    <span><strong>Created At:</strong> {{ order.created_at|date:'Y/m/d - H:i' }}</span>
+                                    <span><strong>{% trans 'Created At' %} :</strong> {{ order.created_at|date:'Y/m/d - H:i' }}</span>
                                 </div>
 
                                 <!-- تاریخ بروزرسانی (اگر وجود داشت) -->
                                 {% if order.updated_at %}
                                     <div class="meta-item">
                                         <i class="fas fa-history" style="color: #6c757d;"></i>
-                                        <span><strong>Updated At:</strong> {{ order.updated_at|date:'Y/m/d - H:i' }}</span>
+                                        <span><strong>{% trans 'Updated At' %} :</strong> {{ order.updated_at|date:'Y/m/d - H:i' }}</span>
                                     </div>
                                 {% endif %}
 
@@ -260,7 +261,7 @@
                                 {% if order.admin_notes %}
                                     <div class="meta-item">
                                         <i class="fas fa-user-shield" style="color: #ffc107;"></i>
-                                        <span><strong>Admin Notes:</strong> {{ order.admin_notes }}</span>
+                                        <span><strong>{% trans 'Admin Notes' %} :</strong> {{ order.admin_notes }}</span>
                                     </div>
                                 {% endif %}
 
@@ -268,7 +269,7 @@
                                 {% if order.final_file %}
                                     <div class="meta-item">
                                         <i class="fas fa-download" style="color: #28a745;"></i>
-                                        <span><strong>Final File:</strong> <a href="{{ order.final_file.url }}" download class="text-info">Download Deliverable</a></span>
+                                        <span><strong>{% trans 'Final File' %} :</strong> <a href="{{ order.final_file.url }}" download class="text-info">Download Deliverable</a></span>
                                     </div>
                                 {% endif %}
 

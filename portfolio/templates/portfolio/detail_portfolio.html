@@ -1,8 +1,9 @@
 {% extends '_base.html' %}
 {% load static %}
+{% load i18n %}
 
 {% block page_title %}
-{{ portfolio.title }}
+	{{ portfolio.title }}
 {% endblock page_title %}
 
 {% block content %}
@@ -118,7 +119,7 @@
 							<img src="{{ img_obj.image.url }}" alt="{{ portfolio.title }}" style="width: 100%; display: block;">
 						</div>
 					{% empty %}
-						<div class="custom-slide text-center text-white p-5">No Images</div>
+						<div class="custom-slide text-center text-white p-5">{% trans 'No Images' %}</div>
 					{% endfor %}
 				</div>
 
@@ -143,22 +144,22 @@
 
 								<div class="meta-item">
 									<i class="fas fa-file-image"></i>
-									<span><strong>Title:</strong> {{ portfolio.title }}</span>
+									<span><strong>{% trans 'Title' %} :</strong> {{ portfolio.title }}</span>
 								</div>
 
 								<div class="meta-item">
 									<i class="fas fa-paint-brush"></i>
-									<span><strong>Style:</strong> {{ portfolio.get_style_display }}</span>
+									<span><strong>{% trans 'Style' %} :</strong> {{ portfolio.get_style_display }}</span>
 								</div>
 
 								<div class="meta-item">
 									<i class="fas fa-gem"></i>
-									<span><strong>Personalit:</strong> {{ portfolio.get_personality_display }}</span>
+									<span><strong>{% trans 'Personalit' %} :</strong> {{ portfolio.get_personality_display }}</span>
 								</div>
 
 								<div class="meta-item" style="align-items: flex-start;">
 									<i class="fas fa-align-left" style="margin-top: 3px;"></i>
-									<span><strong>Description:</strong> {{ portfolio.description|safe }}</span>
+									<span><strong>{% trans 'Description' %} :</strong> {{ portfolio.description|safe }}</span>
 								</div>
 
 							</div>

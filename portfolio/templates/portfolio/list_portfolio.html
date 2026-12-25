@@ -1,8 +1,9 @@
 {% extends '_base.html' %}
 {% load static %}
+{% load i18n %}
 
 {% block page_title %}
-    Portfolio List
+    {% trans 'Portfolio List' %}
 {% endblock page_title %}
 
 {% block content %}
@@ -37,7 +38,7 @@
 
             <!-- Section Title -->
             <div class="header-page mt-70 mob-mt">
-                <h2>Portfolio</h2>
+                <h2>{% trans 'Portfolio' %}</h2>
                 <span></span>
             </div>
 
@@ -85,7 +86,7 @@
                     </div>
                 {% empty %}
                     <div class="col-12 text-center">
-                        <p>هیچ نمونه کاری یافت نشد.</p>
+                        <p>{% trans 'No work samples were found.' %}</p>
                     </div>
                 {% endfor %}
 

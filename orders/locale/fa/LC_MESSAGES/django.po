@@ -1,0 +1,346 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 13:21+0330\n"
+"PO-Revision-Date: 2026-12-25 13:54+0330\n"
+"Last-Translator:   <testi1@gmail.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translated-Using: django-rosetta 0.10.4\n"
+
+#: .\forms.py:11 .\models.py:15
+msgid "Minimal and simple"
+msgstr "مینیمال و ساده"
+
+#: .\forms.py:12 .\models.py:16
+msgid "Typography (text-based)"
+msgstr "تایپوگرافی (مبتنی بر متن)"
+
+#: .\forms.py:13 .\models.py:17
+msgid "Mascots (Character-based)"
+msgstr "نمادهای تبلیغاتی (شخصیت‌محور)"
+
+#: .\forms.py:14 .\models.py:18
+msgid "Classic and vintage"
+msgstr "کلاسیک و وینتیج"
+
+#: .\forms.py:15 .\models.py:19
+msgid "Modern and geometric"
+msgstr "مدرن و هندسی"
+
+#: .\forms.py:16 .\models.py:20
+msgid "Abstract"
+msgstr "انتزاعی"
+
+#: .\forms.py:20 .\models.py:24
+msgid "Formal and serious"
+msgstr "رسمی و جدی"
+
+#: .\forms.py:21 .\models.py:25
+msgid "Happy and playful"
+msgstr "شاد و بازیگوش"
+
+#: .\forms.py:22 .\models.py:26
+msgid "Luxurious and Exclusive"
+msgstr "لوکس و منحصر‌به‌فرد"
+
+#: .\forms.py:23 .\models.py:27
+msgid "Economic and General"
+msgstr "اقتصادی و عمومی"
+
+#: .\forms.py:24 .\models.py:28
+msgid "Bold and powerful"
+msgstr "جسور و قدرتمند"
+
+#: .\forms.py:25 .\models.py:29
+msgid "Elegant and dignified"
+msgstr "شیک و باوقار"
+
+#: .\forms.py:29
+msgid "Toman (تومان)"
+msgstr "تومان"
+
+#: .\forms.py:30
+msgid "US Dollar ($)"
+msgstr "دلار آمریکا ($)"
+
+#: .\forms.py:33 .\models.py:48
+msgid "name"
+msgstr "نام"
+
+#: .\forms.py:33 .\models.py:48
+msgid "The brand name to be included in the design"
+msgstr "نام برندی که باید در طراحی گنجانده شود"
+
+#: .\forms.py:34 .\models.py:52
+msgid "style"
+msgstr "استایل"
+
+#: .\forms.py:34
+msgid "The visual style of the logo..."
+msgstr "سبک بصری لوگو..."
+
+#: .\forms.py:35 .\models.py:53
+msgid "personality"
+msgstr "شخصیت"
+
+#: .\forms.py:35
+msgid "The brand personality..."
+msgstr "شخصیت برند..."
+
+#: .\forms.py:36 .\models.py:54
+msgid "color preferences"
+msgstr "ترجیحات رنگی"
+
+#: .\forms.py:36 .\models.py:54
+msgid "Preferred colors (e.g., black and gold)."
+msgstr "رنگ‌های مورد نظر (برای مثال، سیاه و طلایی)."
+
+#: .\forms.py:37 .\models.py:55
+msgid "usage"
+msgstr "کاربرد"
+
+#: .\forms.py:37 .\models.py:55
+msgid "Target usage (e.g., website, business card, etc.)."
+msgstr "کاربرد مورد نظر (مانند وب‌سایت، کارت ویزیت و غیره)."
+
+#: .\forms.py:39 .\models.py:58
+msgid "brief text"
+msgstr "متن کوتاه"
+
+#: .\forms.py:39
+msgid "Detailed description."
+msgstr "توضیحات دقیق."
+
+#: .\forms.py:42 .\models.py:60
+msgid "currency"
+msgstr "واحد پول"
+
+#: .\forms.py:43 .\models.py:59
+msgid "budget"
+msgstr "بودجه"
+
+#: .\forms.py:43
+msgid "Your estimated budget."
+msgstr "بودجه تخمینی شما."
+
+#: .\forms.py:45 .\models.py:61
+msgid "deadline"
+msgstr "مهلت"
+
+#: .\forms.py:45 .\models.py:61
+msgid "Expected delivery date."
+msgstr "تاریخ تحویل مورد انتظار."
+
+#: .\forms.py:47
+msgid "reference image file"
+msgstr "فایل تصویر مرجع"
+
+#: .\forms.py:47
+msgid "Upload a reference image or sketch."
+msgstr "یک تصویر مرجع یا طرح اولیه بارگذاری کنید."
+
+#: .\forms.py:48
+msgid "reference url link"
+msgstr "لینک مرجع"
+
+#: .\forms.py:48
+msgid "Provide a URL link (e.g., Pinterest)."
+msgstr "یک لینک (URL) ارائه دهید (برای مثال، پینترست)."
+
+#: .\models.py:7
+msgid "image"
+msgstr "تصویر"
+
+#: .\models.py:8
+msgid "url"
+msgstr "نشانی وب"
+
+#: .\models.py:8
+msgid "Link to Pinterest or other sources"
+msgstr "لینک به پینترست یا سایر منابع"
+
+#: .\models.py:33
+msgid "Pending review"
+msgstr "در انتظار بررسی"
+
+#: .\models.py:34
+msgid "Confirmed & Approved"
+msgstr "تأیید و تصویب شد"
+
+#: .\models.py:35
+msgid "In Progress (Designing)"
+msgstr "در حال انجام (طراحی)"
+
+#: .\models.py:36
+msgid "Under Revision"
+msgstr "در حال بازنگری"
+
+#: .\models.py:37
+msgid "Completed & Delivered"
+msgstr "تکمیل و تحویل داده شد"
+
+#: .\models.py:38
+msgid "Cancelled"
+msgstr "لغو شد"
+
+#: .\models.py:42
+msgid "Toman"
+msgstr "تومان"
+
+#: .\models.py:43
+msgid "USD ($)"
+msgstr "دلار آمریکا ($)"
+
+#: .\models.py:47
+msgid "user"
+msgstr "کاربر"
+
+#: .\models.py:49
+msgid "slug"
+msgstr "شناسه متنی"
+
+#: .\models.py:52
+msgid "The visual style of the logo."
+msgstr "سبک بصری لوگو."
+
+#: .\models.py:53
+msgid "The brand personality (e.g., formal, playful, or luxury)."
+msgstr "شخصیت برند (برای مثال: رسمی، بازیگوش یا لوکس)."
+
+#: .\models.py:58
+msgid "Detailed description of the brand and requirements."
+msgstr "شرح دقیق برند و الزامات."
+
+#: .\models.py:59
+msgid "Budget in Toman (e.g., 5000000)."
+msgstr "بودجه به تومان (مثلاً ۵۰۰۰۰۰۰)."
+
+#: .\models.py:64
+msgid "references"
+msgstr "منابع"
+
+#: .\models.py:64
+msgid "Upload reference images or provide links."
+msgstr "تصاویر مرجع را بارگذاری کنید یا لینک‌ها را ارائه دهید."
+
+#: .\models.py:67
+msgid "status"
+msgstr "وضعیت"
+
+#: .\models.py:68
+msgid "admin notes"
+msgstr "یادداشت‌های مدیر"
+
+#: .\models.py:68
+msgid "Internal notes for admin use only."
+msgstr "یادداشت‌های داخلی؛ صرفاً جهت استفاده مدیر."
+
+#: .\models.py:69
+msgid "final file"
+msgstr "فایل نهایی"
+
+#: .\models.py:69
+msgid "The final high-resolution design files."
+msgstr "فایل‌های نهایی طرح با وضوح بالا."
+
+#: .\models.py:72
+msgid "created at"
+msgstr "ایجادشده در"
+
+#: .\models.py:73
+msgid "updated at"
+msgstr "به‌روزرسانی‌شده در"
+
+#: .\templates\orders\my_order_details.html:158
+msgid "No Images Available"
+msgstr "هیچ تصویری موجود نیست"
+
+#: .\templates\orders\my_order_details.html:184
+msgid "Name"
+msgstr "نام"
+
+#: .\templates\orders\my_order_details.html:190
+msgid "Status"
+msgstr "وضعیت"
+
+#: .\templates\orders\my_order_details.html:207
+msgid "Style"
+msgstr "استایل"
+
+#: .\templates\orders\my_order_details.html:213
+msgid "Personality"
+msgstr "شخصیت"
+
+#: .\templates\orders\my_order_details.html:219
+msgid "Color Preferences"
+msgstr "ترجیحات رنگی"
+
+#: .\templates\orders\my_order_details.html:225
+msgid "Usage"
+msgstr "کاربرد"
+
+#: .\templates\orders\my_order_details.html:231
+msgid "Brief Text"
+msgstr "متن کوتاه"
+
+#: .\templates\orders\my_order_details.html:237
+msgid "Budget"
+msgstr "بودجه"
+
+#: .\templates\orders\my_order_details.html:243
+msgid "Proposed Deadline"
+msgstr "مهلت پیشنهادی"
+
+#: .\templates\orders\my_order_details.html:249
+msgid "Created At"
+msgstr "ایجادشده در"
+
+#: .\templates\orders\my_order_details.html:256
+msgid "Updated At"
+msgstr "به‌روزرسانی‌شده در"
+
+#: .\templates\orders\my_order_details.html:264
+msgid "Admin Notes"
+msgstr "یادداشت‌های مدیر"
+
+#: .\templates\orders\my_order_details.html:272
+msgid "Final File"
+msgstr "فایل نهایی"
+
+#: .\templates\orders\my_orders.html:6 .\templates\orders\my_orders.html:114
+msgid "My Orders"
+msgstr "سفارش‌های من"
+
+#: .\templates\orders\my_orders.html:162
+msgid "You haven't placed any orders yet."
+msgstr "شما هنوز هیچ سفارشی ثبت نکرده‌اید."
+
+#: .\templates\orders\place_order.html:7
+msgid "Place Order"
+msgstr "ثبت سفارش"
+
+#: .\templates\orders\place_order.html:27
+#: .\templates\orders\place_order.html:45
+msgid "Build My Brand Identity"
+msgstr "هویت برندم را بسازید"
+
+#: .\templates\orders\place_order.html:28
+msgid ""
+"Please fill out the details below to start designing your professional brand"
+" logo."
+msgstr ""
+"لطفاً برای شروع طراحی لوگوی برند حرفه‌ای خود، جزئیات زیر را تکمیل کنید."
+
+#~ msgid "You haven"
+#~ msgstr "شما هنوز..."

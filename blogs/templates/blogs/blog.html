@@ -1,8 +1,9 @@
 {% extends '_base.html' %}
 {% load static %}
+{% load i18n %}
 
 {% block page_title %}
-    blogs
+    {% trans 'blogs' %}
 {% endblock page_title %}
 
 {% block content %}
@@ -15,10 +16,10 @@
 	<!--Blog Page-->
 	<div class="blog-list" data-simplebar>
 		<div class="blog-head">
-			<h2>Blog</h2>
+			<h2>{% trans 'Blog' %}</h2>
 			<ul class="blog-breadcrumb">
-				<li><a href="{% url 'page:home' %}">Home</a></li>
-				<li>Blog</li>
+				<li><a href="{% url 'page:home' %}">{% trans 'Home' %}</a></li>
+				<li>{% trans 'Blog' %}</li>
 			</ul>
 		</div>
 		<div class="row blog-list-container">
@@ -41,7 +42,7 @@
                                         </ul>
                                         <h4><a href="{% url 'blog:blog_detail_by_slug' blog.slug %}">{{ blog.name }}</a></h4>
                                         <div class="text">{{ blog.description|truncatewords:30|safe }}</div>
-                                        <a href="{% url 'blog:blog_detail_by_slug' blog.slug %}" class="btn-st">Read more</a>
+                                        <a href="{% url 'blog:blog_detail_by_slug' blog.slug %}" class="btn-st">{% trans 'Read more' %}</a>
                                     </div>
                                 </div>
                             </div>
@@ -52,7 +53,7 @@
                             {% if page_obj.has_previous %}
                             <li class="page-item">
                                 <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
-                                    <span aria-hidden="true">Previous</span>
+                                    <span aria-hidden="true">{% trans 'Previous' %}</span>
                                 </a>
                             </li>
                             {% endif %}
@@ -62,7 +63,7 @@
                             {% if page_obj.has_next %}
                                 <li class="page-item">
                                     <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
-                                        <span aria-hidden="true">Next</span>
+                                        <span aria-hidden="true">{% trans 'Next' %}</span>
                                     </a>
                                 </li>
                             {% endif %}
@@ -84,24 +85,26 @@
 							</form>
 
 							<!-- Recent News -->
-							<div class="news">
-								<h4>Recent News</h4>
-                                {% for new_blog in latest_blog %}
-                                    <ul>
-                                        <li>
-                                            <div class="mess-img">
-                                                <img src="{{ new_blog.cover_blog.url }}" alt="{{ new_blog.name }}">
-                                            </div>
-                                            <div class="mess-info">
-                                                <h5><a href="{% url 'blog:blog_detail_by_slug' new_blog.slug %}">
-                                                    {{ new_blog.name }}
-                                                </a></h5>
-                                                <p><i class="fa fa-calendar">{{ new_blog.date_time_create|date:'Y/m/d - H:i' }}</i></p>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                {% endfor %}
-							</div>
+                            {% if latest_blog %}
+                                <div class="news">
+                                    <h4>{% trans 'Recent News' %}</h4>
+                                    {% for new_blog in latest_blog %}
+                                        <ul>
+                                            <li>
+                                                <div class="mess-img">
+                                                    <img src="{{ new_blog.cover_blog.url }}" alt="{{ new_blog.name }}">
+                                                </div>
+                                                <div class="mess-info">
+                                                    <h5><a href="{% url 'blog:blog_detail_by_slug' new_blog.slug %}">
+                                                        {{ new_blog.name }}
+                                                    </a></h5>
+                                                    <p><i class="fa fa-calendar">{{ new_blog.date_time_create|date:'Y/m/d - H:i' }}</i></p>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
 						</div>
 					</div>
 				</div>

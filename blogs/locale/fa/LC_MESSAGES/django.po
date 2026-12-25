@@ -1,0 +1,152 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 14:25+0330\n"
+"PO-Revision-Date: 2026-12-25 14:24+0330\n"
+"Last-Translator:   <testi1@gmail.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translated-Using: django-rosetta 0.10.4\n"
+
+#: .\models.py:10 .\models.py:31
+msgid "user"
+msgstr "کاربر"
+
+#: .\models.py:11
+msgid "name"
+msgstr "نام"
+
+#: .\models.py:12
+msgid "slug"
+msgstr "شناسه متنی"
+
+#: .\models.py:13
+msgid "view count"
+msgstr "تعداد بازدید"
+
+#: .\models.py:14
+msgid "cover blog"
+msgstr "عکس بلاگ"
+
+#: .\models.py:15
+msgid "description"
+msgstr "توضیحات"
+
+#: .\models.py:16
+msgid "date time create"
+msgstr "تاریخ و زمان ایجاد"
+
+#: .\models.py:17
+msgid "date time modified"
+msgstr "تاریخ و زمان تغییر"
+
+#: .\models.py:30
+msgid "blog name"
+msgstr "نام وبلاگ"
+
+#: .\models.py:32
+msgid "time release comment"
+msgstr "نظر با انتشار زمان‌بندی‌شده"
+
+#: .\models.py:33
+msgid "body comment"
+msgstr "نظر در متن"
+
+#: .\models.py:39
+msgid "Reply to"
+msgstr "پاسخ به"
+
+#: .\models.py:42
+msgid "Approved / View on website"
+msgstr "تأییدشده / مشاهده در وب‌سایت"
+
+#: .\templates\blogs\blog.html:6
+msgid "blogs"
+msgstr "وبلاگ‌ها"
+
+#: .\templates\blogs\blog.html:19 .\templates\blogs\blog.html:22
+#: .\templates\blogs\search_results.html:19
+#: .\templates\blogs\search_results.html:21
+msgid "Blog"
+msgstr "وبلاگ"
+
+#: .\templates\blogs\blog.html:21 .\templates\blogs\blog_detail.html:84
+msgid "Home"
+msgstr "خانه"
+
+#: .\templates\blogs\blog.html:45 .\templates\blogs\search_results.html:46
+msgid "Read more"
+msgstr "بیشتر بخوانید"
+
+#: .\templates\blogs\blog.html:56
+msgid "Previous"
+msgstr "قبلی"
+
+#: .\templates\blogs\blog.html:66
+msgid "Next"
+msgstr "بعدی"
+
+#: .\templates\blogs\blog.html:90
+msgid "Recent News"
+msgstr "اخبار اخیر"
+
+#: .\templates\blogs\blog_detail.html:97
+msgid "Comments"
+msgstr "نظرات"
+
+#: .\templates\blogs\blog_detail.html:120
+msgid "Admin"
+msgstr "مدیر"
+
+#: .\templates\blogs\blog_detail.html:133
+msgid "No reviews have been posted yet. Be the first to leave a review!"
+msgstr "هنوز هیچ نظری ثبت نشده است. اولین نفری باشید که نظر می‌دهد!"
+
+#: .\templates\blogs\blog_detail.html:140
+msgid "Express your opinion"
+msgstr "نظر خود را بیان کنید"
+
+#: .\templates\blogs\blog_detail.html:145
+msgid "With username"
+msgstr "با نام کاربری"
+
+#: .\templates\blogs\blog_detail.html:145
+msgid "You are submitting your comment."
+msgstr "شما در حال ارسال نظر خود هستید."
+
+#: .\templates\blogs\blog_detail.html:163
+msgid "Send message"
+msgstr "ارسال پیام"
+
+#: .\templates\blogs\blog_detail.html:169
+msgid "To post a comment, please first log in to your account."
+msgstr "برای ثبت نظر، لطفاً ابتدا وارد حساب کاربری خود شوید."
+
+#: .\templates\blogs\blog_detail.html:170
+msgid "Log in to your account"
+msgstr "به حساب کاربری خود وارد شوید"
+
+#: .\templates\blogs\search_results.html:6
+#: .\templates\blogs\search_results.html:22
+msgid "Search Results for"
+msgstr "نتایج جستجو برای"
+
+#: .\templates\blogs\search_results.html:76
+#, python-format
+msgid ""
+"\n"
+"                        No articles found matching %(query_text)s\n"
+"                    "
+msgstr ""
+"\n"
+"هیچ مقاله‌ای مطابق با %(query_text)s یافت نشد"

@@ -1,8 +1,9 @@
 {% extends '_base.html' %}
 {% load static %}
+{% load i18n %}
 
 {% block page_title %}
-    My Orders
+    {% trans 'My Orders' %}
 {% endblock page_title %}
 
 {% block content %}
@@ -110,7 +111,7 @@
 
             <!-- Section Title -->
             <div class="header-page mt-70 mob-mt">
-                <h2>My Orders</h2>
+                <h2>{% trans 'My Orders' %}</h2>
                 <span></span>
             </div>
 
@@ -158,7 +159,7 @@
                     </div>
                 {% empty %}
                     <div class="col-12 text-center text-white">
-                        <p>You haven't placed any orders yet.</p>
+                        <p>{% trans "You haven't placed any orders yet." %}</p>
                     </div>
                 {% endfor %}
 

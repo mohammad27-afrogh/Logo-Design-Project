@@ -1,0 +1,247 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 12:14+0330\n"
+"PO-Revision-Date: 2026-12-25 12:23+0330\n"
+"Last-Translator:   <testi1@gmail.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translated-Using: django-rosetta 0.10.4\n"
+
+#: .\models.py:7
+msgid "Page Title"
+msgstr "عنوان صفحه"
+
+#: .\models.py:13
+msgid "URL Slug"
+msgstr "شناسه متنی"
+
+#: .\models.py:21
+msgid "Hero Image"
+msgstr "تصویر اصلی"
+
+#: .\models.py:25
+msgid "Main Description"
+msgstr "توضیحات اصلی"
+
+#: .\models.py:32
+msgid "Location (e.g. Tehran, Iran)"
+msgstr "مکان (مثلاً تهران، ایران)"
+
+#: .\models.py:38
+msgid "Is Active"
+msgstr "آیا فعال است"
+
+#: .\models.py:42
+msgid "Last Updated"
+msgstr "آخرین به‌روزرسانی"
+
+#: .\models.py:57
+msgid "🏆 Award/Achievement"
+msgstr "🏆 جایزه/دستاورد"
+
+#: .\models.py:58
+msgid "📜 Certificate"
+msgstr "📜 گواهی‌نامه"
+
+#: .\models.py:59
+msgid "👨‍🚀 Freelancer"
+msgstr "👨‍🚀 فریلنسر"
+
+#: .\models.py:60
+msgid "⏰ Time/Experience"
+msgstr "⏰ زمان/تجربه"
+
+#: .\models.py:61
+msgid "✅ Completed/Verified"
+msgstr "✅ تکمیل‌شده/تأییدشده"
+
+#: .\models.py:62
+msgid "💼 Projects/Work"
+msgstr "💼 پروژه‌ها/کار"
+
+#: .\models.py:63
+msgid "💡 Idea/Creativity"
+msgstr "💡 ایده/خلاقیت"
+
+#: .\models.py:64
+msgid "🛠️ Tools/Services"
+msgstr "🛠️ ابزارها/خدمات"
+
+#: .\models.py:65
+msgid "⭐ Rating/Star"
+msgstr "⭐ امتیاز/ستاره"
+
+#: .\models.py:68
+msgid "Main Title"
+msgstr "عنوان اصلی"
+
+#: .\models.py:69
+msgid "Subtitle"
+msgstr "زیرنویس"
+
+#: .\models.py:73
+msgid ""
+"Select from the list or type a custom FontAwesome class (e.g., 'fas fa-"
+"cog')."
+msgstr ""
+"از فهرست انتخاب کنید یا یک کلاس FontAwesome دلخواه (مثلاً 'fas fa-cog') وارد"
+" نمایید."
+
+#: .\models.py:74 .\models.py:108 .\models.py:166
+msgid "Icon Class"
+msgstr "کلاس آیکون"
+
+#: .\models.py:76 .\models.py:110
+msgid "Display Order"
+msgstr "ترتیب نمایش"
+
+#: .\models.py:92
+msgid "💡 Lighting/Lightbulb"
+msgstr "💡 روشنایی/لامپ"
+
+#: .\models.py:93
+msgid "🛠️ Installation/Tools"
+msgstr "🛠️ نصب/ابزارها"
+
+#: .\models.py:94
+msgid "⚡ Electricity/Power"
+msgstr "⚡ برق/انرژی"
+
+#: .\models.py:95
+msgid "🏠 Home/Construction"
+msgstr "🏠 خانه/ساخت‌وساز"
+
+#: .\models.py:96
+msgid "📐 Design/Planning"
+msgstr "📐 طراحی/برنامه‌ریزی"
+
+#: .\models.py:97
+msgid "🛡️ Protection/Safety"
+msgstr "🛡️ حفاظت/ایمنی"
+
+#: .\models.py:98
+msgid "⚙️ Maintenance/Settings"
+msgstr "⚙️ نگهداری/تنظیمات"
+
+#: .\models.py:99
+msgid "🚚 Delivery/Logistics"
+msgstr "🚚 تحویل/لجستیک"
+
+#: .\models.py:102
+msgid "Service Title"
+msgstr "عنوان خدمت"
+
+#: .\models.py:103
+msgid "Service Description"
+msgstr "شرح خدمات"
+
+#: .\models.py:107
+msgid "Select from the list or type a custom FontAwesome class."
+msgstr "از فهرست انتخاب کنید یا یک کلاس FontAwesome دلخواه وارد نمایید."
+
+#: .\models.py:122
+msgid "title privacy"
+msgstr "عنوان حریم خصوصی"
+
+#: .\models.py:123
+msgid "slug"
+msgstr "شناسه متنی"
+
+#: .\models.py:124
+msgid "privacy description"
+msgstr "شرح حریم خصوصی"
+
+#: .\models.py:140
+msgid "📸 Instagram"
+msgstr "📸 اینستاگرام"
+
+#: .\models.py:141
+msgid "💼 LinkedIn"
+msgstr "💼 لینکدین"
+
+#: .\models.py:142
+msgid "🎨 Behance"
+msgstr "🎨 بیهنس"
+
+#: .\models.py:143
+msgid "✈️ Telegram"
+msgstr "✈️ تلگرام"
+
+#: .\models.py:144
+msgid "💬 WhatsApp"
+msgstr "💬 واتس‌اپ"
+
+#: .\models.py:145
+msgid "🐦 Twitter/X"
+msgstr "🐦 توییتر/ایکس"
+
+#: .\models.py:146
+msgid "👥 Facebook"
+msgstr "👥 فیس‌بوک"
+
+#: .\models.py:147
+msgid "🎬 YouTube"
+msgstr "🎬 یوتیوب"
+
+#: .\models.py:148
+msgid "✉️ Email"
+msgstr "✉️ ایمیل"
+
+#: .\models.py:149
+msgid "📞 Phone"
+msgstr "📞 تلفن"
+
+#: .\models.py:154
+msgid "Platform Name"
+msgstr "نام پلتفرم"
+
+#: .\models.py:158
+msgid "Social URL"
+msgstr "آدرس شبکه‌های اجتماعی"
+
+#: .\models.py:165
+msgid "Select the social icon from the list."
+msgstr "آیکون شبکه‌های اجتماعی را از فهرست انتخاب کنید."
+
+#: .\templates\pages\aboutus.html:6
+msgid "AboutUs"
+msgstr "درباره ما"
+
+#: .\templates\pages\aboutus.html:41
+msgid "About Us"
+msgstr "درباره ما"
+
+#: .\templates\pages\aboutus.html:87
+msgid "Build My Brand Identity"
+msgstr "هویت برندم را بسازید"
+
+#: .\templates\pages\aboutus.html:102
+msgid "Services"
+msgstr "خدمات"
+
+#: .\templates\pages\aboutus.html:124
+msgid "social links"
+msgstr "لینک‌های شبکه‌های اجتماعی"
+
+#: .\templates\pages\privacy.html:9
+msgid "privacy Vero Design"
+msgstr "حریم خصوصی Vero Design"
+
+#: .\templates\pages\privacy.html:30
+msgid "Vero Design Terms, Regulations, and privacy Policies"
+msgstr "شرایط، مقررات و سیاست‌های حریم خصوصی Vero Design"
+
+#: .\templates\pages\privacy.html:36
+msgid "no description"
+msgstr "بدون توضیحات"

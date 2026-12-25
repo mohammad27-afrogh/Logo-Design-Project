@@ -1,0 +1,135 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 11:48+0330\n"
+"PO-Revision-Date: 2026-12-25 13:54+0330\n"
+"Last-Translator:   <testi1@gmail.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translated-Using: django-rosetta 0.10.4\n"
+
+#: .\models.py:7
+msgid "Minimal and simple"
+msgstr "مینیمال و ساده"
+
+#: .\models.py:8
+msgid "Typography (text-based)"
+msgstr "تایپوگرافی (مبتنی بر متن)"
+
+#: .\models.py:9
+msgid "Mascots (Character-based)"
+msgstr "نمادهای تبلیغاتی (شخصیت‌محور)"
+
+#: .\models.py:10
+msgid "Classic and vintage"
+msgstr "کلاسیک و وینتیج"
+
+#: .\models.py:11
+msgid "Modern and geometric"
+msgstr "مدرن و هندسی"
+
+#: .\models.py:12
+msgid "Abstract"
+msgstr "انتزاعی"
+
+#: .\models.py:16
+msgid "Formal and serious"
+msgstr "رسمی و جدی"
+
+#: .\models.py:17
+msgid "Happy and playful"
+msgstr "شاد و بازیگوش"
+
+#: .\models.py:18
+msgid "Luxurious and Exclusive"
+msgstr "لوکس و منحصر‌به‌فرد"
+
+#: .\models.py:19
+msgid "Economic and General"
+msgstr "اقتصادی و عمومی"
+
+#: .\models.py:20
+msgid "Bold and powerful"
+msgstr "جسور و قدرتمند"
+
+#: .\models.py:21
+msgid "Elegant and dignified"
+msgstr "شیک و باوقار"
+
+#: .\models.py:25
+msgid "Project Name"
+msgstr "نام پروژه"
+
+#: .\models.py:26
+msgid "slug"
+msgstr "شناسه متنی"
+
+#: .\models.py:29
+msgid "style"
+msgstr "استایل"
+
+#: .\models.py:30
+msgid "personality"
+msgstr "شخصیت"
+
+#: .\models.py:33
+msgid "project description"
+msgstr "شرح پروژه"
+
+#: .\models.py:34
+msgid "Display on the home page"
+msgstr "نمایش در صفحه اصلی"
+
+#: .\models.py:35
+msgid "created at"
+msgstr "ایجادشده در"
+
+#: .\models.py:48
+msgid "PortfolioItem"
+msgstr "آیتم نمونه‌کار"
+
+#: .\models.py:49
+msgid "image"
+msgstr "تصویر"
+
+#: .\templates\portfolio\detail_portfolio.html:122
+msgid "No Images"
+msgstr "بدون تصویر"
+
+#: .\templates\portfolio\detail_portfolio.html:147
+msgid "Title"
+msgstr "نام پروژه"
+
+#: .\templates\portfolio\detail_portfolio.html:152
+msgid "Style"
+msgstr "استایل"
+
+#: .\templates\portfolio\detail_portfolio.html:157
+msgid "Personalit"
+msgstr "شخصیت"
+
+#: .\templates\portfolio\detail_portfolio.html:162
+msgid "Description"
+msgstr "شرح توضیحات"
+
+#: .\templates\portfolio\list_portfolio.html:6
+msgid "Portfolio List"
+msgstr "فهرست نمونه‌کارها"
+
+#: .\templates\portfolio\list_portfolio.html:41
+msgid "Portfolio"
+msgstr "نمونه‌کارها"
+
+#: .\templates\portfolio\list_portfolio.html:89
+msgid "No work samples were found."
+msgstr "هیچ نمونه‌کاری یافت نشد."
